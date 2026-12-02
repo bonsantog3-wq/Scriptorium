@@ -219,6 +219,13 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--mu)}
 .cf{position:fixed;top:-20px;font-size:20px;color:var(--au);animation:fall 2.8s linear forwards;pointer-events:none;z-index:70}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.4}}
 .empty{text-align:center;padding:26px 18px}
+/* 3.18 · classi */
+.clsk{padding:12px 0;border-top:1px solid var(--ln)}.clsk:first-of-type{border-top:0;padding-top:0}.clsh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.clsh b{font-size:18px}
+.clsc{font-family:var(--ti);font-size:12px;letter-spacing:.14em;color:var(--au);border:1px solid color-mix(in srgb,var(--au) 50%,transparent);border-radius:20px;padding:2px 9px;margin-left:10px;vertical-align:2px}
+.clst{font-size:13.5px;color:var(--mu)}.clst.ok{color:var(--ok,#86a16f)}.clst.warn{color:#d9a35a}
+.clsdk{padding:6px 0 0 4px}.clsex{font-family:var(--ti);font-size:11px;letter-spacing:.14em;color:var(--mu);text-transform:uppercase;margin:10px 0 2px}
+.ghd{margin:4px 0 14px;padding:10px 12px;border:1px dashed color-mix(in srgb,var(--au) 55%,var(--ln));border-radius:4px}.ghd>summary{cursor:pointer;color:var(--au)}.ghok{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;margin:4px 0 8px;border:1px solid color-mix(in srgb,var(--ok,#86a16f) 55%,transparent);border-radius:4px;font-size:15px}.ghok button{width:auto}
+.clsb{display:inline-block;margin-top:6px;font-size:13px;letter-spacing:.04em;color:#ead7a0;background:rgba(0,0,0,.22);border-radius:20px;padding:3px 10px}
 .vtip{margin-top:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--au) 50%,var(--ln));border-radius:4px;background:color-mix(in srgb,var(--au) 7%,transparent);font-size:15px;line-height:1.5}.vtip b{color:var(--au)}
 /* 3.16 · tour con Pangur */
 #tour{position:fixed;inset:0;z-index:70;pointer-events:none;display:none}#tour .tb{position:fixed;pointer-events:auto;background:transparent}
@@ -2366,7 +2373,7 @@ function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){
  if(!r){try{const o=JSON.parse(localStorage.getItem(OLD));if(o&&o.decks)r=migrate(o)}catch(e){}}
  setS(r)}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Spazio esaurito: non riesco a salvare.');return false}}
-let bkT=0;function save(){persist();clearTimeout(bkT);bkT=setTimeout(autoBk,4000)}
+let bkT=0;function save(){persist();clearTimeout(bkT);bkT=setTimeout(autoBk,4000);try{clsKick()}catch(e){}}
 let toT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>t.classList.remove('on'),2800)}
 
 /* ---------- registro ---------- */
@@ -2530,7 +2537,7 @@ function deckV(){const d=D();if(!d){view={n:'esami'};return esamiV()}
  const ed=view.e?d.cards.find(c=>c.id==view.e):null,pre=view.pre||{};
  const mb=(k,ro,l,sub,ok,rec)=>`<button class="mode ${rec?'rec':''}" ${ok?'':'disabled'} onclick="startDeck('${k}')"><span class=mi>${icn(k,38)}</span>${l}<small>${sub}</small></button>`;
  return hdr('esami')+`<a class=back onclick="go('esami')">← Esami</a>
- <div class="tile big" style="${tileBg(d)}"><button class=tgear onclick="view.dset=true;R();$('#dset').scrollIntoView({behavior:'smooth'})" title="Impostazioni del mazzo" aria-label="Impostazioni del mazzo">${sv(IP.gear,19)}</button><div><small>${e?esc(e.name)+(foldOf(d)?' › '+esc(foldOf(d).name):'')+(e.date?' · '+when(daysTo(e)):''):'Mazzo senza esame'}</small><br><b style="font-size:28px">${esc(d.name)}</b></div><div><div class=tst>${n} carte · ${due} da ripassare · ${nw} nuove · memoria ${mem}%${d.best?' · record Abbina '+d.best+' s':''}</div><div class=mb><i style="width:${mem}%"></i></div></div></div>
+ <div class="tile big" style="${tileBg(d)}"><button class=tgear onclick="view.dset=true;R();$('#dset').scrollIntoView({behavior:'smooth'})" title="Impostazioni del mazzo" aria-label="Impostazioni del mazzo">${sv(IP.gear,19)}</button><div><small>${e?esc(e.name)+(foldOf(d)?' › '+esc(foldOf(d).name):'')+(e.date?' · '+when(daysTo(e)):''):'Mazzo senza esame'}</small><br><b style="font-size:28px">${esc(d.name)}</b>${d.src?`<div class=clsb>Set della classe ${esc((subList().find(x=>x.code==d.src.c)||{}).name||d.src.c)} · si aggiorna da solo</div>`:''}</div><div><div class=tst>${n} carte · ${due} da ripassare · ${nw} nuove · memoria ${mem}%${d.best?' · record Abbina '+d.best+' s':''}</div><div class=mb><i style="width:${mem}%"></i></div></div></div>
  <div class=modes>${mb('mix','I','Studio adattivo','il metodo consigliato',n>0,1)}${mb('fc','II','Flashcard','gira e valuta',n>0)}${mb('qz','III','Quiz','scelta multipla',n>1)}${mb('wr','IV','Scrivi','risposta digitata',n>0)}
  ${mb('mt','V','Abbina','contro il tempo',n>2)}${mb('ord','VI','Cronologia','metti in ordine',dated.length>2)}${mb('or','VII','Orale','rispondi a voce',n>0)}${mb('per','VIII','Peripatetico','ascolta camminando',n>0)}${mb('star','IX','Difficili',stc.length+' segnate',stc.length>0)}${mb('duel','X','Duelli',(()=>{const k=duelPairs().filter(p=>p.a.d===d||p.b.d===d).length;return k?k+(k==1?' coppia confusa':' coppie confuse'):'nascono dal Quiz'})(),!AS&&duelPairs().some(p=>p.a.d===d||p.b.d===d))}</div>
  ${S.stu.length?`<div class=row style="align-items:center;margin:4px 0 12px;flex-wrap:nowrap"><span class=lab style="flex:none">Chi studia</span><select style="flex:none;width:auto" onchange="AS=this.value||null;R()"><option value="">Io</option>${S.stu.map(x=>`<option value="${x.id}" ${AS==x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>${AS?`<span class=m>Memoria di ${esc(STU(AS).name)}: ${memOf(stuItems(items([d]),AS))}%</span>`:''}</div>`:''}
@@ -2754,7 +2761,7 @@ function statsV(){let tot=0,min=0,exm={};Object.values(S.log).forEach(l=>{tot+=l
 /* ---------- IMPOSTAZIONI ---------- */
 function setSt(k,v){v=parseInt(v);if(v>=1&&v<=500){S.st[k]=v;save()}R()}
 function setV(){const s=S.st,E=!!window.scrip,num=(k,l)=>`<label class=lb>${l}</label><input type=number min=1 max=500 value="${s[k]}" onchange="setSt('${k}',this.value)">`;
- return hdr('set')+installH()+`<h2>Profilo</h2><div class=box><label class=lb style="margin-top:0">Come ti chiami?</label><input value="${esc(s.name)}" placeholder="Il tuo nome, per il saluto" onchange="S.st.name=this.value.trim();save()"><div class=row style="margin-top:12px"><button onclick="tourStart(true)">Rifai il tour con Pangur</button></div></div>
+ return hdr('set')+installH()+`<h2>Profilo</h2><div class=box><label class=lb style="margin-top:0">Come ti chiami?</label><input value="${esc(s.name)}" placeholder="Il tuo nome, per il saluto" onchange="S.st.name=this.value.trim();save()"><div class=row style="margin-top:12px"><button onclick="tourStart(true)">Rifai il tour con Pangur</button></div></div>${subH()}${clsH()}
  <h2>Ritmo di studio</h2><div class=box>${num('goal','Obiettivo giornaliero (ripassi al giorno)')}${num('per','Carte per sessione nelle singole modalità')}${num('newDay','Carte nuove al giorno per i mazzi senza data d\'esame')}<p class=m style="margin:10px 0 0">Per gli esami con una data, le carte nuove al giorno le calcola Scriptorium in base ai giorni che mancano.</p></div>
  <h2>Promemoria</h2><div class=box><label class=chk><input type=checkbox ${s.rem.on?'checked':''} onchange="setRem(this.checked)"> Ricordami di studiare ogni giorno</label><label class=lb>Alle ore</label><input type=time value="${esc(s.rem.t)}" onchange="S.st.rem.t=this.value;S.st.rem.last='';save()"><p class=m style="margin:10px 0 0">Arriva solo se l'obiettivo di quel giorno non è ancora raggiunto, e solo mentre Scriptorium è aperta (anche ridotta nel Dock).</p></div>
  <h2>Ripasso più preciso</h2><div class=box><label class=chk><input type=checkbox ${s.slow?'checked':''} onchange="S.st.slow=this.checked;save()"> Le risposte giuste ma lente contano come «incerto»</label><label class=chk style="margin-top:8px"><input type=checkbox ${s.alarm?'checked':''} onchange="S.st.alarm=this.checked;save();if(this.checked)askNotif()"> Avvisami quando le carte importanti stanno per sfuggirmi</label><p class=m style="margin:8px 0 0">Importanti: quelle segnate come difficili, quelle legate alle domande del professore e quelle di esami entro trenta giorni. Al massimo un avviso ogni tre ore.</p><label class=lb>Quanto vuoi ricordare</label><div class=seg>${[[.85,'85% · meno ripassi'],[.9,'90% · equilibrio'],[.95,'95% · più sicuro']].map(([k,l])=>`<button class="${(s.dr||.9)==k?'on':''}" onclick="S.st.dr=${k};save();R()">${l}</button>`).join('')}</div><p class=m style="margin:8px 0 0">Scriptorium calcola per ogni carta quanto è solida nella tua memoria e quanto è difficile per te (metodo FSRS), poi la ripropone quando la probabilità di ricordarla scende sotto questa soglia. Nelle due settimane prima di un esame la soglia sale da sola al 93%, e al 95% negli ultimi tre giorni.</p>
@@ -2782,7 +2789,7 @@ async function restore(){const t=await scrip.pickRestore();if(!t)return;try{cons
 
 /* ---------- concentrazione ---------- */
 /* ---------- 3.12 · il colophon ---------- */
-const APPV='3.17';
+const APPV='3.19';
 function coloH(){return`<div class=ov onclick="if(event.target==this)closeModal()"><div class="box fr colo" style="max-height:92vh;overflow:auto">
  <button class=cx onclick="closeModal()" aria-label="Chiudi">×</button>
  <div class=cst>${CREST}</div>
@@ -3766,8 +3773,8 @@ const tMob=()=>innerWidth<700;
 const tExam=()=>S.exams.find(e=>e.id==TOUR.eid),tDeck=()=>S.decks.find(d=>d.id==TOUR.did);
 function tFill(sel,v){const e=$(sel);if(e){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}}
 const TSTEPS=[
- {c:1,mood:'happy',x:()=>`<b>Salve!</b> Io sono <b>Pangur</b>, il gatto dello Scriptorium. Ti accompagno alla scoperta dell'app, un passo alla volta: ci vorranno cinque minuti.<label class=lb style="margin-top:12px">Come ti chiami?</label><input id=tname value="${esc(tNm())}" placeholder="Il tuo nome" autocomplete="given-name" onkeydown="if(event.key=='Enter')tNext()">`,
-  btn:'Piacere!',leave:()=>{const e=$('#tname');if(e){S.st.name=e.value.trim();save();R()}}},
+ {c:1,mood:'happy',x:()=>`<b>Salve!</b> Io sono <b>Pangur</b>, il gatto dello Scriptorium. Ti accompagno alla scoperta dell'app, un passo alla volta: ci vorranno cinque minuti.<label class=lb style="margin-top:12px">Come ti chiami?</label><input id=tname value="${esc(tNm())}" placeholder="Il tuo nome" autocomplete="given-name" onkeydown="if(event.key=='Enter')tNext()">${subList().length?'':`<label class=lb style="margin-top:10px">Codice della classe <span style="text-transform:none;letter-spacing:0">(solo se te l'ha dato il tuo insegnante)</span></label><input id=tcls placeholder="Es. MARCO-2B" style="text-transform:uppercase">`}`,
+  btn:'Piacere!',leave:()=>{const e=$('#tname');if(e){S.st.name=e.value.trim();save()}const k=$('#tcls');if(k&&k.value.trim())subAdd(k.value,false);R()}},
  {pre:'oggi',t:()=>$('nav.tabs'),x:()=>`Piacere di conoscerti${tCiao()}! Questa è la <b>barra delle sezioni</b>: ${tMob()?'Oggi, Esami, Libri (la biblioteca), Indice, Numeri (le statistiche) e Altro (le impostazioni)':'Oggi, Esami, Biblioteca, Indice, Statistiche e Impostazioni'}. ${tMob()?'Sta sempre qui in basso':'Sta sempre qui in alto'}: da qui raggiungi tutto.`},
  {pre:'oggi',t:()=>$('.hero'),x:()=>`Questa è la pagina <b>Oggi</b>, la tua scrivania. Il cerchio dorato conta i ripassi fatti rispetto all'<b>obiettivo del giorno</b>. Accanto vedi i giorni di studio di fila e il tuo <b>grado accademico</b>: si parte da Matricola e si sale studiando.`},
  {pre:'oggi',t:()=>pgOk()?$('#pgslot'):null,skip:()=>!pgOk(),mood:'happy',x:()=>`E questo sono io, scolpito nel travertino. Mi trovi sempre qui: <b>trascinami</b> per farmi girare, è un ottimo antistress. Ogni tanto ti leggo una frase di un grande autore, e mentre studi faccio il tifo per te.`},
@@ -3837,6 +3844,102 @@ function tPos(){if(!TOUR)return;const s=tStep(),w=$('#tour');if(!s||!w)return;co
 function tEnd(del){const T=TOUR;TOUR=null;clearInterval(T&&T.iv);removeEventListener('scroll',tPos);removeEventListener('resize',tPos);const w=$('#tour');if(w){w.style.display='none';w.innerHTML=''}
  S.st.onb=1;if(del&&T){S.decks=S.decks.filter(d=>!T.made.dk.includes(d.id));S.exams=S.exams.filter(e=>!T.made.ex.includes(e.id))}save();if(run)quit(true);view={n:'oggi'};R();scrollTo(0,0)}
 addEventListener('keydown',e=>{if(TOUR&&e.key=='Escape'){e.stopPropagation();tEnd()}},true);
+
+/* ---------- 3.18 · classi: i set dell'insegnante arrivano ai ragazzi attraverso GitHub ---------- */
+const CLS_BASE=/github\.io$/.test(location.hostname)?new URL('./',location.href).href:'https://bonsantog3-wq.github.io/Scriptorium/';
+const clsCode=s=>String(s||'').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,24);
+const clsFile=c=>'classe-'+c+'.json';
+const clsHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const clsList=()=>S.st.cls||(S.st.cls=[]),subList=()=>S.st.iscr||(S.st.iscr=[]);
+function clsPack(k){const sets=k.decks.map(id=>S.decks.find(d=>d.id==id)).filter(Boolean).map(d=>{const cards=d.cards.filter(c=>!c.br&&c.f).map(c=>({id:c.id,f:c.f,b:c.b||'',dt:c.dt||''})),body=JSON.stringify([d.name,d.lf||'',d.lb||'',pkE(EX(d.exam)),cards]);return{id:d.id,name:d.name,lf:d.lf,lb:d.lb,exam:pkE(EX(d.exam)),rev:clsHash(body),cards}});
+ return{scriptorium:'classe',v:1,code:k.code,name:k.name,at:new Date().toISOString(),sets}}
+const clsSig=k=>clsHash(JSON.stringify(clsPack(k).sets.map(s=>[s.id,s.rev])));
+function clsNew(){const n=($('#clsn').value||'').trim(),c=clsCode($('#clsc').value||n);if(!n||c.length<3){toast('Scrivi un nome e un codice di almeno 3 lettere.');return}
+ if(clsList().some(k=>k.code==c)){toast('Hai già una classe con il codice '+c+'.');return}clsList().push({id:uid(),name:n,code:c,decks:[],sig:''});save();R();toast('Classe «'+n+'» creata: ora scegli i mazzi.')}
+function clsToggle(kid,did,on){const k=clsList().find(x=>x.id==kid);if(!k)return;k.decks=k.decks.filter(x=>x!=did);if(on)k.decks.push(did);save();R()}
+function clsDel(kid){if(view.clsd!=kid){view.clsd=kid;R();return}const k=clsList().find(x=>x.id==kid);if(k&&k.at&&ghCfg()){S.st.clsdel=(S.st.clsdel||[]).concat(k.code)}S.st.cls=clsList().filter(x=>x.id!=kid);view.clsd=null;save();R();if(ghCfg())clsKick(true)}
+function clsDl(kid){const k=clsList().find(x=>x.id==kid);if(!k)return;if(!k.decks.length){toast('Scegli almeno un mazzo per questa classe.');return}
+ dlFile(clsFile(k.code),JSON.stringify(clsPack(k)));k.sig=clsSig(k);k.at=Date.now();save();R();toast('File pronto: caricalo su GitHub insieme agli altri.')}
+const clsLink=k=>CLS_BASE+'?classe='+encodeURIComponent(k.code);
+const clsMsg=k=>`Ciao! Ti ho preparato i set di «${k.name}» su Scriptorium.\nApri questo link e li ricevi in automatico: ${clsLink(k)}\nSe hai già installato l'app, vai in Impostazioni › La mia classe e scrivi il codice ${k.code}.\nOgni volta che aggiorno i set, ti arrivano da soli.`;
+function clsCopy(kid){const k=clsList().find(x=>x.id==kid);if(!k)return;const t=clsMsg(k),ok=()=>toast('Messaggio d\'invito copiato.');try{navigator.clipboard.writeText(t).then(ok,()=>{gCopyOld(t);ok()})}catch(e){gCopyOld(t);ok()}}
+function clsH(){const L=clsList(),byEx=S.exams.map(e=>[e.name,S.decks.filter(d=>d.exam==e.id&&!d.src)]).concat([['Senza esame',S.decks.filter(d=>!d.exam&&!d.src)]]).filter(([,ds])=>ds.length);
+ const gh=ghCfg(),inner=`<p class=m style="margin-top:0">Per le ripetizioni: crei una classe, scegli i mazzi e i tuoi ragazzi li ricevono nella loro app, con le date degli esami. Quando modifichi un mazzo, ricevono le modifiche senza perdere i progressi.</p>${ghH()}
+ ${L.map(k=>{const dirty=k.decks.length&&k.sig!=clsSig(k);return`<div class=clsk><div class=clsh><div><b>${esc(k.name)}</b><span class=clsc>${esc(k.code)}</span></div>${!k.decks.length?'<span class=clst>nessun mazzo</span>':k.st=='pub'?'<span class=clst>pubblicazione…</span>':k.err?`<span class="clst warn">${esc(k.err)}</span>`:dirty?`<span class="clst warn">${gh&&gh.auto?'modificata: la pubblico tra pochi secondi':k.sig?'modificata: va ripubblicata':gh?'da pubblicare':'da caricare su GitHub'}</span>`:`<span class="clst ok">${k.at?'pubblicata '+new Date(k.at).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'aggiornata'}</span>`}</div>
+  <details ${view.clso==k.id?'open':''} ontoggle="if(this.open)view.clso='${k.id}'"><summary>Mazzi della classe (${k.decks.length})</summary><div class=clsdk>${byEx.map(([n,ds])=>`<div class=clsex>${esc(n)}</div>${ds.map(d=>`<label class=chk><input type=checkbox ${k.decks.includes(d.id)?'checked':''} onchange="clsToggle('${k.id}','${d.id}',this.checked)"> ${esc(d.name)} <span class=m>· ${d.cards.length} carte</span></label>`).join('')}`).join('')||'<p class=m>Non hai ancora mazzi.</p>'}</div></details>
+  <div class=row style="margin-top:10px;flex-wrap:wrap">${gh?`<button class=${dirty?'p':''} onclick="clsPub('${k.id}')">Pubblica ora</button>`:`<button class=${dirty?'p':''} onclick="clsDl('${k.id}')">Scarica ${esc(clsFile(k.code))}</button>`}<button onclick="clsCopy('${k.id}')">Copia l'invito per i ragazzi</button><button style="flex:none" onclick="clsDel('${k.id}')">${view.clsd==k.id?'Sicuro?':'Elimina'}</button></div></div>`}).join('')}
+ <label class=lb>Nuova classe</label><div class=row style="flex-wrap:wrap"><input id=clsn placeholder="Nome, es. Marco · 2ª media" style="flex:2;min-width:180px" oninput="const c=$('#clsc');if(!c.dataset.t)c.value=clsCode(this.value)"><input id=clsc placeholder="CODICE" style="flex:1;min-width:120px;text-transform:uppercase" oninput="this.dataset.t=1"><button class=p style="flex:none" onclick="clsNew()">Crea classe</button></div>
+ <details style="margin-top:12px"><summary>Come funziona, passo per passo</summary>${gh?'<p class=m>Con GitHub collegato basta creare la classe, spuntare i mazzi e mandare l\'invito: la pubblicazione è automatica. Senza collegamento si fa così:</p>':''}<ol class=gol><li>Crea la classe e spunta i mazzi da condividere.</li><li>Premi <b>Scarica</b>: ottieni il file <i>classe-CODICE.json</i>.</li><li>Su GitHub, nel tuo progetto Scriptorium, scegli <b>Add file › Upload files</b>, trascina il file e premi <b>Commit changes</b>.</li><li>Manda ai ragazzi l'invito con <b>Copia l'invito</b>: dentro c'è il link e il codice.</li><li>Quando cambi i mazzi, la classe diventa «da ricaricare»: riscarica il file e ricaricalo su GitHub. I ragazzi ricevono le modifiche alla prossima apertura.</li></ol><p class=m>Il file su GitHub è pubblico: chi conosce l'indirizzo può leggere le carte. Non metterci dati personali. Le immagini delle carte non vengono condivise.</p></details>`;
+ return L.length?`<h2>Le mie classi</h2><div class=box>${inner}</div>`:`<h2>Le mie classi</h2><div class=box><details ${view.clsopen?'open':''} ontoggle="view.clsopen=this.open"><summary>Dai ripetizioni? Manda i tuoi mazzi ai ragazzi</summary><div style="margin-top:10px">${inner}</div></details></div>`}
+/* ---------- 3.19 · pubblicazione diretta su GitHub (solo per chi ha la chiave) ---------- */
+const GHK='scriptorium.gh',CLS_REPO='bonsantog3-wq/Scriptorium',CLS_BR='main';
+const ghCfg=()=>{try{return JSON.parse(localStorage.getItem(GHK))||null}catch(e){return null}};
+function ghSet(o){try{if(o)localStorage.setItem(GHK,JSON.stringify(o));else localStorage.removeItem(GHK)}catch(e){}}
+async function ghApi(path,opt){const g=ghCfg();if(!g||!g.token)throw new Error('nochiave');opt=opt||{};
+ const r=await fetch('https://api.github.com'+path,{method:opt.method||'GET',headers:Object.assign({'Authorization':'Bearer '+g.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.body?{'Content-Type':'application/json'}:{}),body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'});
+ if(!r.ok){const e=new Error('gh '+r.status);e.status=r.status;try{e.msg=(await r.json()).message}catch(x){}throw e}return r.status==204?null:r.json()}
+/* un solo commit con più file: files = {percorso: testo, oppure null per cancellarlo} */
+async function ghCommit(files,msg){const g=ghCfg(),R0='/repos/'+g.repo,br=g.branch||'main';
+ for(let tent=0;tent<3;tent++){try{const ref=await ghApi(R0+'/git/ref/heads/'+br),head=ref.object.sha,cm=await ghApi(R0+'/git/commits/'+head),tree=[];
+  for(const [p,txt] of Object.entries(files)){if(txt==null){tree.push({path:p,mode:'100644',type:'blob',sha:null});continue}const bl=await ghApi(R0+'/git/blobs',{method:'POST',body:{content:txt,encoding:'utf-8'}});tree.push({path:p,mode:'100644',type:'blob',sha:bl.sha})}
+  const t=await ghApi(R0+'/git/trees',{method:'POST',body:{base_tree:cm.tree.sha,tree}}),nc=await ghApi(R0+'/git/commits',{method:'POST',body:{message:msg,tree:t.sha,parents:[head]}});
+  await ghApi(R0+'/git/refs/heads/'+br,{method:'PATCH',body:{sha:nc.sha}});return nc.sha}
+ catch(e){if(e.status==422&&tent<2)continue;throw e}}}
+const ghErr=e=>e.message=='nochiave'?'Collega prima GitHub.':e.status==401?'La chiave non è valida o è scaduta: creane una nuova.':e.status==403||e.status==404?'La chiave non ha il permesso di scrivere nel progetto: controlla «Contents: Read and write» e il repository scelto.':e.status==409?'Il progetto su GitHub è vuoto o bloccato.':'GitHub non risponde: controlla la connessione.';
+async function ghLink(){const tok=($('#ght').value||'').trim(),repo=(($('#ghr')||{}).value||CLS_REPO).trim();if(!/^(github_pat_|ghp_)/.test(tok)){toast('Incolla la chiave: inizia con «github_pat_».');return}
+ ghSet({token:tok,repo,branch:CLS_BR,auto:true});view.ghst='Verifico…';R();
+ try{const r=await ghApi('/repos/'+repo);if(!(r.permissions&&r.permissions.push))throw Object.assign(new Error('perm'),{status:403});const g=ghCfg();g.branch=r.default_branch||CLS_BR;ghSet(g);view.ghst='';toast('GitHub collegato: d\'ora in poi pubblico io.');clsKick(true)}
+ catch(e){ghSet(null);view.ghst='';toast(ghErr(e))}R()}
+function ghUnlink(){if(view.ghx!=1){view.ghx=1;R();return}view.ghx=0;ghSet(null);R();toast('GitHub scollegato. Puoi revocare la chiave anche dal sito di GitHub.')}
+function ghAuto(on){const g=ghCfg();if(!g)return;g.auto=!!on;ghSet(g);R();if(on)clsKick(true)}
+let CLSK=0,CLSB=false;
+function clsKick(now){const g=ghCfg();if(!g||!g.token||(!g.auto&&!now)||(!clsList().length&&!(S.st.clsdel||[]).length))return;clearTimeout(CLSK);CLSK=setTimeout(()=>clsPub(null,true),now?50:6000)}
+async function clsPub(kid,auto){const g=ghCfg();if(!g||!g.token){toast('Collega prima GitHub, oppure scarica il file.');return}if(CLSB)return;
+ const ks=clsList().filter(k=>k.decks.length&&(kid?k.id==kid:k.sig!=clsSig(k)));const del=(S.st.clsdel||[]);if(!ks.length&&!del.length){if(!auto)toast('Le classi sono già aggiornate.');return}
+ CLSB=true;ks.forEach(k=>k.st='pub');R();const files={};ks.forEach(k=>files[clsFile(k.code)]=JSON.stringify(clsPack(k)));del.forEach(c=>{if(!clsList().some(k=>k.code==c))files[clsFile(c)]=null});
+ try{await ghCommit(files,'Classi: '+(ks.map(k=>k.code).join(', ')||'pulizia'));ks.forEach(k=>{k.sig=clsSig(k);k.at=Date.now();k.st='';k.err=''});S.st.clsdel=[];persist();if(!auto)toast(ks.length==1?'Classe pubblicata: i ragazzi la ricevono tra pochi secondi.':'Classi pubblicate.')}
+ catch(e){ks.forEach(k=>{k.st='';k.err=ghErr(e)});if(!auto||e.status==401)toast(ghErr(e))}
+ CLSB=false;R()}
+/* aggiornare il sito con la versione di questa app (solo app per Mac) */
+const SWT="const V='__V__';\nconst FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];\nself.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});\nself.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});\nself.addEventListener('fetch',e=>{\n  if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;\n  if(/\\/classe-[^/]*\\.json$/.test(u.pathname)){e.respondWith(fetch(e.request,{cache:'no-store'}).catch(()=>caches.match(e.request,{ignoreSearch:true})));return}\n  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put('./index.html',c));return r}).catch(()=>caches.match('./index.html')));return}\n  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const c=n.clone();caches.open(V).then(x=>x.put(e.request,c));return n})));\n});\n";
+const canSite=()=>!!(window.scrip&&window.scrip.siteFile&&ghCfg());
+async function sitePub(){if(!canSite())return;if(view.sitb)return;view.sitb=1;R();
+ try{const html=await window.scrip.siteFile();if(!html||html.length<100000)throw new Error('file');await ghCommit({'index.html':html,'sw.js':SWT.replace('__V__','scriptorium-'+APPV+'-'+Date.now().toString(36))},'Scriptorium '+APPV);
+  S.st.siteV=APPV;save();toast('Sito aggiornato alla versione '+APPV+': online tra un paio di minuti.')}
+ catch(e){toast(e.message=='file'?'Non riesco a leggere la versione dell\'app.':ghErr(e))}view.sitb=0;R()}
+function ghH(){const g=ghCfg();
+ if(!g)return`<details class=ghd ${view.ghopen?'open':''} ontoggle="view.ghopen=this.open"><summary>Pubblica con un tocco: collega GitHub</summary><div style="margin-top:8px"><p class=m style="margin-top:0">Così non devi più scaricare e caricare file: Scriptorium pubblica le classi da solo appena modifichi un mazzo. Serve una chiave personale, da creare una volta sola.</p>
+  <ol class=gol><li>Apri <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com › Settings › Fine-grained tokens › Generate new token</a>.</li><li><b>Token name</b>: Scriptorium. <b>Expiration</b>: scegli la durata che preferisci (per esempio un anno).</li><li><b>Repository access</b>: <i>Only select repositories</i> e scegli <b>Scriptorium</b>.</li><li><b>Permissions › Repository permissions › Contents</b>: <i>Read and write</i>. Lascia tutto il resto com'è.</li><li>Premi <b>Generate token</b>, copia la chiave (inizia con <i>github_pat_</i>) e incollala qui sotto.</li></ol>
+  <div class=row><input id=ght type=password placeholder="github_pat_…" autocomplete="off" style="flex:3"><button class=p style="flex:none" onclick="ghLink()">${view.ghst||'Collega'}</button></div>
+  <p class=m style="margin:8px 0 0">La chiave resta solo su questo dispositivo: non entra nei backup, nei file delle classi né nei mazzi che condividi. Il progetto è <b>${CLS_REPO}</b>.</p></div></details>`;
+ const nv=window.scrip&&window.scrip.siteFile&&S.st.siteV!=APPV;
+ return`<div class=ghok><span>${sv(IP.lib,15)} Collegato a GitHub · <b>${esc(g.repo)}</b></span><button class=sm onclick="ghUnlink()">${view.ghx?'Sicuro?':'Scollega'}</button></div>
+ <label class=chk><input type=checkbox ${g.auto?'checked':''} onchange="ghAuto(this.checked)"> Pubblica da solo quando modifico i mazzi di una classe</label>
+ ${window.scrip&&window.scrip.siteFile?`<div class=row style="margin-top:8px"><button class="${nv?'p':''}" onclick="sitePub()">${view.sitb?'Pubblico…':nv?'Pubblica la versione '+APPV+' sul sito':'Ripubblica la versione '+APPV+' sul sito'}</button></div>${nv?'<p class=m style="margin:6px 0 0">Questa app è più nuova del sito: con un tocco aggiorni Scriptorium per tutti, senza caricare file a mano.</p>':''}`:''}`}
+
+/* lato studente */
+function subAdd(code,quiet){code=clsCode(code);if(code.length<3){if(!quiet)toast('Il codice non sembra giusto.');return false}if(!subList().some(x=>x.code==code)){subList().push({code,at:0,n:0,err:''});save()}subSync(true,quiet);return true}
+function subDel(code){if(view.subd!=code){view.subd=code;R();return}S.st.iscr=subList().filter(x=>x.code!=code);view.subd=null;save();R();toast('Sei uscito dalla classe. I mazzi restano nella tua app.')}
+let SUBB=false;
+async function subSync(force,quiet){if(SUBB||!subList().length)return;if(!force&&subList().every(x=>Date.now()-x.at<2*60*1000))return;SUBB=true;let add=0,upd=0;
+ for(const sub of subList()){try{let r=null;try{r=await fetch('https://api.github.com/repos/'+CLS_REPO+'/contents/'+clsFile(sub.code)+'?ref='+CLS_BR,{cache:'no-store',headers:Object.assign({'Accept':'application/vnd.github.raw+json'},sub.etag?{'If-None-Match':sub.etag}:{})});if(r.status==304){sub.at=Date.now();sub.err='';continue}if(!r.ok)r=null;else sub.etag=r.headers.get('ETag')||''}catch(x){r=null}
+  if(!r)r=await fetch(CLS_BASE+clsFile(sub.code)+'?t='+Date.now(),{cache:'no-store'});if(!r.ok){sub.err=r.status==404?'Classe non trovata: controlla il codice, o il file non è ancora stato caricato.':'Non riesco a raggiungere la classe ('+r.status+').';continue}
+  const o=await r.json();if(!o||o.scriptorium!='classe'||!Array.isArray(o.sets))throw new Error('formato');sub.name=String(o.name||sub.code);sub.err='';sub.at=Date.now();sub.n=o.sets.length;
+  o.sets.forEach(s=>{let e=null;if(s.exam&&s.exam.name){e=S.exams.find(x=>x.src&&x.src.c==sub.code&&x.src.n==s.exam.name);if(!e){e={id:uid(),name:String(s.exam.name),date:String(s.exam.date||''),folds:[],src:{c:sub.code,n:s.exam.name}};S.exams.push(e)}else if(s.exam.date&&e.date!=s.exam.date)e.date=String(s.exam.date)}
+   let d=S.decks.find(x=>x.src&&x.src.c==sub.code&&x.src.id==s.id);const tc=(s.cards||[]).filter(c=>c&&c.f);
+   if(!d){S.decks.push({id:uid(),name:String(s.name||'Set'),exam:e?e.id:null,fold:null,lf:s.lf,lb:s.lb,pdfs:[],cards:tc.map(c=>({id:String(c.id||uid()),f:String(c.f),b:String(c.b||''),dt:String(c.dt||''),cl:1,seen:false,star:false})),src:{c:sub.code,id:s.id,rev:s.rev}});add++}
+   else if(d.src.rev!=s.rev){const by={};d.cards.forEach(c=>{if(c.cl)by[c.id]=c});const own=d.cards.filter(c=>!c.cl);
+    d.cards=tc.map(c=>{const x=by[c.id];if(x){x.f=String(c.f);x.b=String(c.b||'');x.dt=String(c.dt||'');return x}return{id:String(c.id||uid()),f:String(c.f),b:String(c.b||''),dt:String(c.dt||''),cl:1,seen:false,star:false}}).concat(own);
+    d.name=String(s.name||d.name);d.lf=s.lf;d.lb=s.lb;if(e)d.exam=e.id;d.src.rev=s.rev;upd++}})}
+  catch(x){sub.err='Non riesco a leggere la classe: controlla la connessione.'}}
+ SUBB=false;save();R();if(add||upd)toast((add?add+(add==1?' set nuovo':' set nuovi'):'')+(add&&upd?' e ':'')+(upd?upd+(upd==1?' set aggiornato':' set aggiornati'):'')+' dalla tua classe.');else if(force&&!quiet){const er=subList().find(x=>x.err);toast(er?er.err:'Hai già tutti i set della classe.')}}
+function subH(){const L=subList();return`<h2>La mia classe</h2><div class=box><p class=m style="margin-top:0">Se il tuo insegnante ti ha dato un codice, scrivilo qui: i suoi set arriveranno nella tua app e si aggiorneranno da soli.</p>
+ ${L.map(x=>`<div class=clsk><div class=clsh><div><b>${esc(x.name||x.code)}</b><span class=clsc>${esc(x.code)}</span></div>${x.err?`<span class="clst warn">${esc(x.err)}</span>`:x.at?`<span class="clst ok">${x.n} ${x.n==1?'set':'set'} · aggiornata ${new Date(x.at).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`:'<span class=clst>in attesa</span>'}</div>
+  <div class=row style="margin-top:8px"><button onclick="subSync(true)">Controlla ora</button><button style="flex:none" onclick="subDel('${x.code}')">${view.subd==x.code?'Sicuro?':'Esci'}</button></div></div>`).join('')}
+ <div class=row style="margin-top:${L.length?12:0}px"><input id=subc placeholder="CODICE DELLA CLASSE" style="text-transform:uppercase" onkeydown="if(event.key=='Enter')subAdd(this.value)"><button class=p style="flex:none" onclick="subAdd($('#subc').value)">Entra</button></div></div>`}
+function subBoot(){try{const q=new URLSearchParams(location.search),c=q.get('classe');if(c){subAdd(c,true);history.replaceState(null,'',location.pathname+location.hash);if(!S.st.onb){S.st.onb=1;save();setTimeout(()=>{if(!TOUR)tourStart(true)},2600)}setTimeout(()=>toast('Sei entrato nella classe '+clsCode(c)+'.'),900)}}catch(e){}
+ if(subList().length)setTimeout(()=>subSync(false,true),1500);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)subSync(false,true)});addEventListener('online',()=>subSync(false,true))}
 
 /* ---------- suoni: motore ---------- */
 let AC=null,NB=null,SND={},AMBN={},SCH=null,SCRUN=false,CLK=0;
@@ -4094,5 +4197,5 @@ const isStandalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone
 async function doInstall(){if(!INSTP)return;INSTP.prompt();try{await INSTP.userChoice}catch(e){}INSTP=null;R()}
 function installH(){if(window.scrip||isStandalone()||!/^https?:$/.test(location.protocol))return'';const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
  return`<h2>Installa sul dispositivo</h2><div class="box fr">${INSTP?`<p class=m style="margin-top:0">Scriptorium si può installare come un'app: icona tutta sua, niente barra del browser, funziona anche offline.</p><button class=p onclick="doInstall()">Installa Scriptorium</button>`:ios?`<p style="margin:0">Su iPhone e iPad: tocca <b>Condividi</b> in Safari, poi <b>Aggiungi alla schermata Home</b>.</p>`:`<p style="margin:0">Apri il menu del browser e scegli <b>Installa app</b> (Chrome, Edge) o <b>Aggiungi alla schermata Home</b> (Android).</p>`}<p class=m style="margin:10px 0 0">I tuoi dati restano su questo dispositivo. Per spostarli su un altro usa il backup qui sotto.</p></div>`}
-load();R();if(!S.st.onb){if(S.decks.length||S.exams.length){S.st.onb=1;save()}else setTimeout(()=>{if(!S.st.onb&&!S.decks.length&&!S.exams.length&&!TOUR)tourStart(false)},700)}ambSet();setTimeout(autoBk,3000);setTimeout(oblivion,90000);
+load();R();if(!S.st.onb){if(S.decks.length||S.exams.length){S.st.onb=1;save()}else setTimeout(()=>{if(!S.st.onb&&!S.decks.length&&!S.exams.length&&!TOUR)tourStart(false)},700)}ambSet();subBoot();setTimeout(autoBk,3000);setTimeout(oblivion,90000);
 </script></body></html>
