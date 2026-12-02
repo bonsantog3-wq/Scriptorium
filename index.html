@@ -88,6 +88,7 @@ label.chk{display:flex;gap:10px;align-items:center;cursor:pointer}
 .back{display:inline-block;color:var(--mu);font-size:15px;margin-bottom:10px}
 .hero{display:grid;grid-template-columns:auto 1fr 1fr;gap:18px;align-items:center}
 @media(max-width:600px){.hero{grid-template-columns:auto 1fr}.hero>.rk{grid-column:1/3}}
+@media(max-width:430px){.greet::first-letter{float:none;font-size:1.25em;padding:1px 6px 0;margin:0 3px 0 0;vertical-align:2px}}
 .ring{position:relative;width:92px;height:92px}.ring svg{transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--ti);font-weight:500;font-size:20px;line-height:1}
 .ring b small{font-size:11px;color:var(--mu);letter-spacing:.1em;margin-top:3px}
@@ -218,6 +219,37 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--mu)}
 .cf{position:fixed;top:-20px;font-size:20px;color:var(--au);animation:fall 2.8s linear forwards;pointer-events:none;z-index:70}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.4}}
 .empty{text-align:center;padding:26px 18px}
+.vtip{margin-top:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--au) 50%,var(--ln));border-radius:4px;background:color-mix(in srgb,var(--au) 7%,transparent);font-size:15px;line-height:1.5}.vtip b{color:var(--au)}
+/* 3.16 · tour con Pangur */
+#tour{position:fixed;inset:0;z-index:70;pointer-events:none;display:none}#tour .tb{position:fixed;pointer-events:auto;background:transparent}
+.tdim{position:fixed;inset:0;background:rgba(6,4,3,.66)}
+.tspot{position:fixed;border-radius:10px;box-shadow:0 0 0 2px var(--au),0 0 0 200vmax rgba(6,4,3,.62);transition:left .4s cubic-bezier(.2,.7,.2,1),top .4s cubic-bezier(.2,.7,.2,1),width .4s,height .4s}
+.tspot.do::after{content:'';position:absolute;inset:-4px;border-radius:13px;border:2px solid #f3d892;animation:tpulse 1.5s ease-out infinite}
+@keyframes tpulse{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(1.06)}}
+.tcur{position:fixed;left:0;top:0;transition:transform 1s cubic-bezier(.3,.7,.2,1),opacity .3s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));z-index:2}.tcur svg{animation:tcb 1.2s ease-in-out infinite}@keyframes tcb{50%{transform:translate(-4px,-4px) scale(.92)}}
+.tcard{position:fixed;pointer-events:auto;display:flex;gap:8px;align-items:flex-end;transition:top .35s cubic-bezier(.2,.7,.2,1),left .35s cubic-bezier(.2,.7,.2,1);z-index:3}.tcard.in{animation:tin .4s both}@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+.tpg{flex:none;width:62px}.tcat{display:block;width:62px;height:74px;animation:tbob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}@keyframes tbob{50%{transform:translateY(-3px) rotate(-1.5deg)}}
+.tbub{flex:1;min-width:0;position:relative;background:var(--pa);color:var(--ink);border:1px solid color-mix(in srgb,var(--au) 70%,transparent);border-radius:12px;padding:14px 16px 12px;font-size:16.5px;line-height:1.45;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.tbub::before{content:'';position:absolute;left:-8px;bottom:20px;width:14px;height:14px;background:var(--pa);border-left:1px solid color-mix(in srgb,var(--au) 70%,transparent);border-bottom:1px solid color-mix(in srgb,var(--au) 70%,transparent);transform:rotate(45deg)}
+.tbub b{color:var(--au);font-weight:700}.tbub input{margin-top:4px}
+.tbt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.tnum{font-family:var(--ti);font-size:11px;letter-spacing:.12em;color:var(--mu)}.tgo{display:flex;gap:8px;margin-left:auto}.tgo button{width:auto;flex:none}.tsk{border:0!important;background:none!important;color:var(--mu)}
+.tprompt{margin:8px 0;padding:8px 10px;border-left:2px solid var(--au);font-style:italic;font-size:13.5px;line-height:1.4;max-height:96px;overflow:auto;background:color-mix(in srgb,var(--au) 8%,transparent)}
+@media(max-width:700px){.tbub{font-size:15px;padding:12px 13px 10px}.tpg{width:46px}.tcat{width:46px;height:56px}.tprompt{font-size:12.5px;max-height:58px}}
+@media(prefers-reduced-motion:reduce){.tcat,.tcur svg,.tspot.do::after{animation:none}.tcur,.tspot,.tcard{transition:none}}
+/* 3.15 · guida iniziale */
+.gbox{position:relative;padding-top:22px}.gx{position:absolute;top:12px;right:14px;border:0!important;background:none!important;color:var(--mu);font-size:13px;padding:4px 6px;font-family:var(--ti);letter-spacing:.12em;text-transform:uppercase;width:auto}.gx:hover{color:var(--au)}
+.gdots{display:flex;gap:6px;justify-content:center;margin:0 0 18px}.gdots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--au) 22%,transparent)}.gdots i.done{background:color-mix(in srgb,var(--au) 55%,transparent)}.gdots i.on{background:var(--au);box-shadow:0 0 0 3px color-mix(in srgb,var(--au) 22%,transparent)}
+.gnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}.gnav button{width:auto;flex:none}
+.gsteps>div{display:flex;gap:14px;align-items:flex-start;margin:12px 0}.gsteps b{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--au);color:var(--au);display:flex;align-items:center;justify-content:center;font-family:var(--ti);font-size:14px}.gsteps em,.gways em,.gol em{font-style:normal;color:var(--ink);font-weight:700}
+.gways>div{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--ln)}.gways>div:first-child{border-top:0}.gways p{margin:3px 0 0}.gways .gi{flex:none;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--au) 12%,transparent);color:var(--au);display:flex;align-items:center;justify-content:center;font-size:18px}.gways .rec em::after{content:"consigliato";font-family:var(--ti);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--au);border:1px solid color-mix(in srgb,var(--au) 55%,transparent);border-radius:20px;padding:1px 8px;margin-left:8px;vertical-align:2px;font-weight:400}
+.gol{padding-left:22px;margin:8px 0 0}.gol li{margin:0 0 12px}.gol li::marker{color:var(--au);font-family:var(--ti)}
+.gprompt{margin:8px 0;padding:10px 12px;border-left:2px solid var(--au);background:color-mix(in srgb,var(--au) 7%,transparent);font-style:italic;font-size:15px;line-height:1.45}.gol .sm{width:auto}
+.gex{margin:8px 0 0;padding:10px 12px;background:rgba(0,0,0,.25);border:1px solid var(--ln);border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--au)}
+.gtn{min-height:18px;margin-top:6px;font-size:14px;color:var(--ok,#86a16f)}
+.gmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.gmap>div{padding:10px 12px;border:1px solid var(--ln);border-radius:4px}.gmap b{display:block;font-family:var(--ti);font-weight:500;letter-spacing:.08em;color:var(--au);font-size:13px}.gmap span{font-size:14px;color:var(--mu)}
+@media(max-width:480px){.gmap{grid-template-columns:1fr}}
+details.coach{position:relative;border-radius:6px;box-shadow:0 0 0 2px var(--au),0 0 26px color-mix(in srgb,var(--au) 45%,transparent);padding:8px 10px;transition:box-shadow .6s}
+.coachtip{background:var(--au);color:#1b1511;padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:15px}details:not(.coach) .coachtip{display:none}
 /* 3.13 · gerarchia più leggera */
 .box.flat{background:none!important;border:0;box-shadow:none;padding:2px 0}.box.flat.fr::before{display:none}
 .box.flat>.exr{border-top:1px solid color-mix(in srgb,var(--au) 22%,var(--ln))}.box.flat>.exr:first-child{border-top:0}.box.flat>.exr.go{border-top:0;position:relative}.box.flat>.exr.go:not(:first-child)::before{content:'';position:absolute;top:0;left:12px;right:12px;border-top:1px solid color-mix(in srgb,var(--au) 22%,var(--ln))}
@@ -259,7 +291,7 @@ nav .ns{display:none}
 .ntt{cursor:text}
 
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chips .on{background:var(--ox);color:var(--oxi);border-color:var(--ox)}
-.mix{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:14px;margin:8px 0;font-size:16px}.mix input{padding:0;accent-color:var(--au)}
+.mixh{font-family:var(--ti);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--au);margin:18px 0 2px;opacity:.85}.mix{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:14px;margin:8px 0;font-size:16px}.mix input{padding:0;accent-color:var(--au)}
 @media(max-width:560px){.mix{grid-template-columns:1fr}}
 .seg{flex-wrap:wrap}
 .nudge{animation:nudge 1.8s ease-in-out 2}@keyframes nudge{50%{box-shadow:0 0 0 2px var(--au),0 0 46px color-mix(in srgb,var(--au) 45%,transparent)}}
@@ -2722,7 +2754,7 @@ function statsV(){let tot=0,min=0,exm={};Object.values(S.log).forEach(l=>{tot+=l
 /* ---------- IMPOSTAZIONI ---------- */
 function setSt(k,v){v=parseInt(v);if(v>=1&&v<=500){S.st[k]=v;save()}R()}
 function setV(){const s=S.st,E=!!window.scrip,num=(k,l)=>`<label class=lb>${l}</label><input type=number min=1 max=500 value="${s[k]}" onchange="setSt('${k}',this.value)">`;
- return hdr('set')+installH()+`<h2>Profilo</h2><div class=box><label class=lb style="margin-top:0">Come ti chiami?</label><input value="${esc(s.name)}" placeholder="Il tuo nome, per il saluto" onchange="S.st.name=this.value.trim();save()"></div>
+ return hdr('set')+installH()+`<h2>Profilo</h2><div class=box><label class=lb style="margin-top:0">Come ti chiami?</label><input value="${esc(s.name)}" placeholder="Il tuo nome, per il saluto" onchange="S.st.name=this.value.trim();save()"><div class=row style="margin-top:12px"><button onclick="tourStart(true)">Rifai il tour con Pangur</button></div></div>
  <h2>Ritmo di studio</h2><div class=box>${num('goal','Obiettivo giornaliero (ripassi al giorno)')}${num('per','Carte per sessione nelle singole modalità')}${num('newDay','Carte nuove al giorno per i mazzi senza data d\'esame')}<p class=m style="margin:10px 0 0">Per gli esami con una data, le carte nuove al giorno le calcola Scriptorium in base ai giorni che mancano.</p></div>
  <h2>Promemoria</h2><div class=box><label class=chk><input type=checkbox ${s.rem.on?'checked':''} onchange="setRem(this.checked)"> Ricordami di studiare ogni giorno</label><label class=lb>Alle ore</label><input type=time value="${esc(s.rem.t)}" onchange="S.st.rem.t=this.value;S.st.rem.last='';save()"><p class=m style="margin:10px 0 0">Arriva solo se l'obiettivo di quel giorno non è ancora raggiunto, e solo mentre Scriptorium è aperta (anche ridotta nel Dock).</p></div>
  <h2>Ripasso più preciso</h2><div class=box><label class=chk><input type=checkbox ${s.slow?'checked':''} onchange="S.st.slow=this.checked;save()"> Le risposte giuste ma lente contano come «incerto»</label><label class=chk style="margin-top:8px"><input type=checkbox ${s.alarm?'checked':''} onchange="S.st.alarm=this.checked;save();if(this.checked)askNotif()"> Avvisami quando le carte importanti stanno per sfuggirmi</label><p class=m style="margin:8px 0 0">Importanti: quelle segnate come difficili, quelle legate alle domande del professore e quelle di esami entro trenta giorni. Al massimo un avviso ogni tre ore.</p><label class=lb>Quanto vuoi ricordare</label><div class=seg>${[[.85,'85% · meno ripassi'],[.9,'90% · equilibrio'],[.95,'95% · più sicuro']].map(([k,l])=>`<button class="${(s.dr||.9)==k?'on':''}" onclick="S.st.dr=${k};save();R()">${l}</button>`).join('')}</div><p class=m style="margin:8px 0 0">Scriptorium calcola per ogni carta quanto è solida nella tua memoria e quanto è difficile per te (metodo FSRS), poi la ripropone quando la probabilità di ricordarla scende sotto questa soglia. Nelle due settimane prima di un esame la soglia sale da sola al 93%, e al 95% negli ultimi tre giorni.</p>
@@ -2731,8 +2763,8 @@ function setV(){const s=S.st,E=!!window.scrip,num=(k,l)=>`<label class=lb>${l}</
  <h2>Ripetizioni</h2><div class=box><p class=m style="margin-top:0">Aggiungi i ragazzi che segui: nella pagina di ogni mazzo potrai scegliere chi studia, e i loro progressi restano separati dai tuoi.</p>${S.stu.map(x=>stuRow(x)).join('')}<div class=row style="margin-top:10px"><input id=stn placeholder="Nome dello studente" style="flex:3" onkeydown="if(event.key=='Enter')addStu()"><button onclick="addStu()" style="flex:none">Aggiungi</button></div></div>
  <h2>Pangur</h2><div class=box><p class=m style="margin-top:0">Il gatto di travertino che veglia sul tuo studio. Cambia espressione con le ore del giorno, reagisce alle tue risposte e ti offre versi dei classici latini. Accarezzalo con un clic: fa le fusa. Trascinalo di lato per farlo girare sul libro, come un antistress.</p><label class=chk style="margin-top:8px"><input type=checkbox ${s.pg?'checked':''} onchange="S.st.pg=this.checked;save();R()"> Mostra Pangur nella pagina Oggi</label><label class=chk style="margin-top:8px"><input type=checkbox ${s.pgStudy?'checked':''} onchange="S.st.pgStudy=this.checked;save();R()"> Tienilo accanto a me durante lo studio</label><label class=chk style="margin-top:8px"><input type=checkbox ${s.pgQ?'checked':''} onchange="S.st.pgQ=this.checked;save();R()"> Fagli dire una frase quando serve: serie di risposte giuste, errori, stanchezza, fine sessione</label><label class=chk style="margin-top:8px"><input type=checkbox ${s.pgTea!==false?'checked':''} onchange="S.st.pgTea=this.checked;save();R()"> La tazza di tè, con il vapore che sale sulla pagina</label></div>
  <h2>Suoni</h2><div class=box>${sndPanel()}</div>
- <h2>Lettura ad alta voce</h2><div class=box><label class=chk><input type=checkbox ${s.autoSay?'checked':''} onchange="S.st.autoSay=this.checked;save()"> Leggi automaticamente domanda e risposta durante lo studio</label><label class=lb>Velocità</label><input type=range min=0.6 max=1.3 step=0.05 value="${s.rate}" oninput="S.st.rate=+this.value" onchange="save()" style="padding:0;accent-color:var(--au)"><div class=row style="margin-top:12px"><button onclick="trySay()">Ascolta un esempio in ogni lingua</button><button onclick="hush()" style="flex:none">Ferma</button></div>
- <p class=m style="margin:10px 0 0">Durante lo studio premi <b>L</b> o l'altoparlante sulla carta. La lingua si sceglie nelle impostazioni di ogni mazzo. Il latino usa la voce italiana (pronuncia ecclesiastica), il greco antico la voce del greco moderno. Per voci più naturali o mancanti: Impostazioni di Sistema › Accessibilità › Contenuti letti ad alta voce › Voce di sistema › Gestisci voci.</p></div>
+ <h2>Lettura ad alta voce</h2><div class=box><label class=chk><input type=checkbox ${s.autoSay?'checked':''} onchange="S.st.autoSay=this.checked;save()"> Leggi automaticamente domanda e risposta durante lo studio</label><label class=lb>Velocità</label><input type=range min=0.6 max=1.3 step=0.05 value="${s.rate}" oninput="S.st.rate=+this.value" onchange="save()" style="padding:0;accent-color:var(--au)">${voxH()}<div class=row style="margin-top:12px"><button onclick="trySay()">Ascolta un esempio in ogni lingua</button><button onclick="hush()" style="flex:none">Ferma</button></div>
+ <p class=m style="margin:10px 0 0">Durante lo studio premi <b>L</b> o l'altoparlante sulla carta. La lingua si sceglie nelle impostazioni di ogni mazzo. Il latino usa la voce italiana (pronuncia ecclesiastica), il greco antico la voce del greco moderno. Leggo sigle e simboli per esteso: «a.C.» diventa «avanti Cristo», «XV sec.» diventa «quindicesimo secolo», «Carlo V» diventa «Carlo quinto».</p></div>
  <h2>Atmosfera</h2><div class=box><label class=chk><input type=checkbox ${s.amb?'checked':''} onchange="S.st.amb=this.checked;save();ambSet()"> Pulviscolo dorato e luce di candela in movimento</label><p class=m style="margin:8px 0 0">Si ferma da solo quando Scriptorium è in secondo piano, per non consumare batteria.</p></div>
  <h2>Aspetto</h2><div class=box><div class=seg>${[['auto','Automatico'],['light','Giorno'],['dark','Notte']].map(([k,l])=>`<button class="${s.theme==k?'on':''}" onclick="S.st.theme='${k}';save();R()">${l}</button>`).join('')}</div></div>
  <h2>Backup</h2><div class=box>${E?`<label class=chk><input type=checkbox ${s.bk?'checked':''} onchange="S.st.bk=this.checked;save()"> Backup automatico ogni giorno, con i PDF, in Documenti › Scriptorium › Backup</label><p class=m>Ultimo backup: ${s.lastBk?fmtD(s.lastBk):'mai'}. Vengono conservati gli ultimi 60.</p><div class=row><button onclick="doBk(1)">Fai un backup ora</button><button onclick="scrip.openFolder()">Apri la cartella</button><button onclick="restore()">Ripristina…</button></div>`:'<p class=m style="margin-top:0">Nell\'app per Mac il backup è automatico. Qui puoi copiare i dati come testo.</p>'}
@@ -2750,7 +2782,7 @@ async function restore(){const t=await scrip.pickRestore();if(!t)return;try{cons
 
 /* ---------- concentrazione ---------- */
 /* ---------- 3.12 · il colophon ---------- */
-const APPV='3.13';
+const APPV='3.17';
 function coloH(){return`<div class=ov onclick="if(event.target==this)closeModal()"><div class="box fr colo" style="max-height:92vh;overflow:auto">
  <button class=cx onclick="closeModal()" aria-label="Chiudi">×</button>
  <div class=cst>${CREST}</div>
@@ -2764,7 +2796,7 @@ function coloH(){return`<div class=ov onclick="if(event.target==this)closeModal(
  <p class=cep>Explicit, expliceat, ludere scriptor eat.</p><p class=cit style="margin-top:2px">«È finito, e così sia: ora lo scrivano vada a giocare.» Formula con cui i copisti chiudevano i codici.</p>
  <p class="m ct" style="margin:18px 0 0;font-size:12px;letter-spacing:.04em">EDITIO ${APPV} · © ${Math.max(2026,new Date().getFullYear())} GIANMARCO BONSANTO · TUTTI I DIRITTI RISERVATI</p></div></div>`}
 function modal(k){view.modal=k;R()}function closeModal(){view.modal=null;R()}
-function modalH(){const M=view.modal||'';if(M=='colo')return coloH();if(M=='pl')return pgLetterH();if(M=='dz')return dzH();if(M.startsWith('pic:'))return picModalH(M.slice(4));if(M=='snd')return`<div class=ov onclick="if(event.target==this)closeModal()"><div class="box fr md" style="max-width:660px;max-height:90vh;overflow:auto"><h3 class=sc>Suoni</h3>${sndPanel()}<div class=row style="margin-top:16px"><button class=p onclick="closeModal()">Fatto</button></div></div></div>`;if(M.startsWith('lw:'))return letterW(M.slice(3));if(M.startsWith('lr:'))return letterR(M.slice(3));if(M!='ft')return'';const f=S.st.ft;
+function modalH(){const M=view.modal||'';if(M=='guida')return guideH();if(M=='colo')return coloH();if(M=='pl')return pgLetterH();if(M=='dz')return dzH();if(M.startsWith('pic:'))return picModalH(M.slice(4));if(M=='snd')return`<div class=ov onclick="if(event.target==this)closeModal()"><div class="box fr md" style="max-width:660px;max-height:90vh;overflow:auto"><h3 class=sc>Suoni</h3>${sndPanel()}<div class=row style="margin-top:16px"><button class=p onclick="closeModal()">Fatto</button></div></div></div>`;if(M.startsWith('lw:'))return letterW(M.slice(3));if(M.startsWith('lr:'))return letterR(M.slice(3));if(M!='ft')return'';const f=S.st.ft;
  return`<div class=ov onclick="if(event.target==this)closeModal()"><div class="box fr md"><h3 class=sc>Sessione di concentrazione</h3>${f?`<div class=clock style="font-size:54px" id=ftl2>${mmss(f.end-now())}</div><p class="ct m">${f.ph=='w'?'Studio profondo in corso':'Pausa: alzati, bevi un bicchiere d\'acqua'}${f.eid&&EX(f.eid)?' · '+esc(EX(f.eid).name):''}</p><div class=row><button onclick="ftStop()">Interrompi</button><button class=p onclick="closeModal()">Torna allo studio</button></div>`
  :`<p class=m>Blocchi di studio profondo seguiti da una breve pausa. Il tempo viene registrato nelle statistiche dell'esame che scegli.</p><div class=row><div><label class=lb>Studio (minuti)</label><input id=fw type=number value=${S.st.fw} min=5 max=180></div><div><label class=lb>Pausa (minuti)</label><input id=fb type=number value=${S.st.fb} min=1 max=60></div></div><label class=lb>Per quale esame</label><select id=fe><option value="">Nessuno in particolare</option>${S.exams.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select><div class=row style="margin-top:16px"><button onclick="closeModal()">Annulla</button><button class=p onclick="ftGo()">Inizia</button></div>`}</div></div>`}
 function ftGo(){const w=Math.min(180,Math.max(5,parseInt($('#fw').value)||25)),b=Math.min(60,Math.max(1,parseInt($('#fb').value)||5));S.st.fw=w;S.st.fb=b;S.st.ft={ph:'w',end:now()+w*MIN,len:w,brk:b,eid:$('#fe').value||null};askNotif();view.modal=null;save();R();toast('Buono studio. Ci sentiamo tra '+w+' minuti.')}
@@ -3672,6 +3704,140 @@ function sectionH(p){const wide=innerWidth>800,cur=palRoomId(),bx=wide?-560:-20,
  <rect x="0" y="530" width="900" height="30" fill="#bfb39a"/><rect x="0" y="810" width="900" height="30" fill="#a99c80"/><path d="M452,530 L452,560 L468,560 L468,530Z" fill="#3a2616"/>${cells}</g></svg>`}
 const CAT_SIT2D='<path d="M30,95 C22,95 18,85 22,72 C26,58 30,50 34,44 C30,38 30,30 33,24 L31,12 L39,19 C42,18 46,18 49,19 L56,11 L56,24 C59,30 58,38 53,43 C60,52 66,66 66,80 C66,90 62,95 55,95 Z" fill="#e6dcc4" stroke="#8a7a5e" stroke-width="1.2"/><path d="M60,93 C80,96 88,84 79,76" fill="none" stroke="#e6dcc4" stroke-width="7" stroke-linecap="round"/><ellipse cx="39" cy="30" rx="2.6" ry="1.8" fill="#4f7a52"/><ellipse cx="48" cy="30" rx="2.6" ry="1.8" fill="#4f7a52"/>';
 
+/* ---------- 3.15 · la guida del primo ingresso ---------- */
+const GPROMPT="Trasforma queste pagine in flashcard per lo studio. Scrivi una flashcard per riga, nel formato termine;definizione (oppure domanda;risposta). Regole: niente numeri, elenchi, titoli o righe vuote; non usare il punto e virgola dentro il testo; definizioni brevi e fedeli al libro. Metti tutto in un unico blocco di codice, così posso copiarlo.";
+const GN=6;
+const gParse=t=>(t||'').split('\n').map(l=>{const p=l.includes('\t')?l.split('\t'):l.split(';');return[(p[0]||'').trim(),(p[1]||'').trim(),(p[2]||'').trim()]}).filter(([f,b])=>f&&(b||/\{\{.+?\}\}/.test(f)));
+function gOpen(){view.gs=0;view.gd={name:S.st.name||'',ex:'',exd:'',dk:'',tx:''};modal('guida')}
+function gKeep(){const g=view.gd||(view.gd={});[['gname','name'],['gex','ex'],['gexd','exd'],['gdk','dk'],['gtx','tx']].forEach(([id,k])=>{const e=$('#'+id);if(e)g[k]=e.value})}
+function gGo(i){gKeep();if(view.gs==0){S.st.name=(view.gd.name||'').trim();save()}view.gs=Math.max(0,Math.min(GN-1,i));R();const b=$('.gbox');if(b)b.scrollTop=0}
+function gEnd(){gKeep();S.st.onb=1;save();const id=view.gdeck;view.modal=null;view.gdeck=null;if(id){openD(id);const d=S.decks.find(x=>x.id==id);if(d&&!d.cards.length)setTimeout(gCoach,350)}else R()}
+function gCoach(){const s=[...document.querySelectorAll('summary')].find(x=>x.textContent.includes('Importa in blocco'));if(!s)return;const det=s.parentElement;det.open=true;det.classList.add('coach');det.scrollIntoView({behavior:'smooth',block:'center'});
+ if(!det.querySelector('.coachtip'))det.insertAdjacentHTML('afterbegin','<div class=coachtip>Qui incolli il testo che ti dà l\'IA, poi premi <b>Importa</b>.</div>');setTimeout(()=>det.classList.remove('coach'),9000)}
+function gCopy(){const t=GPROMPT;const done=()=>{const b=$('#gcp');if(b){b.textContent='Copiata ✓';setTimeout(()=>{const c=$('#gcp');if(c)c.textContent='Copia la richiesta'},2200)}};
+ try{navigator.clipboard.writeText(t).then(done,()=>{gCopyOld(t);done()})}catch(e){gCopyOld(t);done()}}
+function gCopyOld(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+function gCount(){const n=gParse($('#gtx').value).length,e=$('#gtn');if(e)e.textContent=n?`${n} ${n==1?'carta riconosciuta':'carte riconosciute'}`:''}
+function gMake(){gKeep();const g=view.gd,exn=(g.ex||'').trim();let eid=null;
+ if(exn){const e={id:uid(),name:exn,date:g.exd||'',folds:[]};S.exams.push(e);eid=e.id}
+ const d={id:uid(),name:(g.dk||'').trim()||'Il mio primo mazzo',exam:eid,fold:null,cards:[],pdfs:[]};
+ gParse(g.tx).forEach(([f,b,dt])=>d.cards.push({id:uid(),f,b,dt,seen:false,star:false}));S.decks.push(d);save();view.gdeck=d.id;view.gmade={ex:exn,dk:d.name,n:d.cards.length};gGo(5)}
+function guideH(){const i=view.gs||0,g=view.gd||{},nm=(S.st.name||'').trim(),dots=`<div class=gdots>${Array.from({length:GN},(_,k)=>`<i class="${k==i?'on':k<i?'done':''}"></i>`).join('')}</div>`;
+ const nav=(back,next,lab)=>`<div class=gnav>${back?`<button onclick="gGo(${i-1})">Indietro</button>`:'<span></span>'}${next?`<button class=p onclick="${next}">${lab||'Avanti'}</button>`:''}</div>`;
+ let b='';
+ if(i==0)b=`<div class=ct>${LOGO(72)}</div><h3 class="sc ct" style="margin-top:12px">Benvenuto nello Scriptorium</h3>
+  <p class=ct style="margin:0 0 6px">Qui crei le tue carte di studio. Ogni giorno Scriptorium ti dice quali ripassare, così all'esame le ricordi.</p>
+  <label class=lb>Come ti chiami?</label><input id=gname value="${esc(g.name||'')}" placeholder="Il tuo nome, per salutarti" autocomplete="given-name" onkeydown="if(event.key=='Enter')gGo(1)">
+  <p class=m style="margin:6px 0 0">Ti saluterò per nome: buongiorno, buon pomeriggio, buonasera.</p>`+nav(0,'gGo(1)','Cominciamo');
+ if(i==1)b=`<h3 class=sc>${nm?'Piacere, '+esc(nm)+'.':'Piacere.'} Ecco come funziona</h3>
+  <div class=gsteps><div><b>1</b><span><em>Un esame, con la sua data.</em> Per esempio «Letteratura italiana, 20 gennaio».</span></div>
+  <div><b>2</b><span><em>Uno o più mazzi di carte.</em> Ogni carta ha un fronte, la domanda, e un retro, la risposta.</span></div>
+  <div><b>3</b><span><em>Ogni giorno apri «Oggi».</em> Scriptorium ti propone le carte che stai per dimenticare, nel momento giusto per fissarle. Più si avvicina l'esame, più i ripassi si infittiscono.</span></div></div>
+  <p class=m style="margin:12px 0 0">Tu rispondi con sincerità («Non lo so», «Incerto», «Lo so») e al resto pensa lui.</p>`+nav(1,'gGo(2)');
+ if(i==2)b=`<h3 class=sc>Tre modi per creare le carte</h3>
+  <div class=gways><div><span class=gi>${sv(IP.pen,22)}</span><div><em>A mano</em><p class=m>Nel mazzo apri «+ Nuova carta», scrivi fronte e retro. Perfetto per poche carte o per le domande del professore.</p></div></div>
+  <div class=rec><span class=gi>✦</span><div><em>Con l'intelligenza artificiale</em><p class=m>Fotografi le pagine del libro e un'IA scrive le carte al posto tuo. È il modo più veloce: te lo mostro subito.</p></div></div>
+  <div><span class=gi>${sv(IP.lib,22)}</span><div><em>Da Quizlet o Anki</em><p class=m>Esporta il set come testo e incollalo in «Importa in blocco»: il formato è lo stesso.</p></div></div></div>`+nav(1,'gGo(3)');
+ if(i==3)b=`<h3 class=sc>Le carte con l'IA, in quattro passi</h3>
+  <ol class=gol><li><em>Fotografa le pagine</em> che devi studiare: buona luce, una pagina per foto.</li>
+  <li><em>Apri un'IA che legge le immagini</em> (ChatGPT, Claude, Gemini o un'altra), allega le foto e incolla questa richiesta:
+   <div class=gprompt>${esc(GPROMPT)}</div><button id=gcp class="sm p" onclick="gCopy()">Copia la richiesta</button></li>
+  <li><em>L'IA risponde con un blocco di testo</em>, una carta per riga, con il punto e virgola tra fronte e retro:
+   <pre class=gex>Werther;Romanzo epistolare di Goethe, del 1774\nLotte;Donna amata da Werther, promessa ad Albert\nSturm und Drang;Movimento che oppone il sentimento alla ragione</pre></li>
+  <li><em>Copia quel blocco</em> e incollalo in Scriptorium. Lo facciamo insieme nel prossimo passo.</li></ol>
+  <p class=m style="margin:8px 0 0">Controlla sempre le carte: l'IA a volte sbaglia o inventa. Lo stesso testo si importa anche in Quizlet, scegliendo il punto e virgola come separatore.</p>`+nav(1,'gGo(4)');
+ if(i==4)b=`<h3 class=sc>Proviamo insieme</h3><p class=m style="margin-top:0">Crea il tuo primo esame e il primo mazzo. Se hai già il testo dell'IA, incollalo qui sotto; altrimenti lascia vuoto e lo aggiungi dopo.</p>
+  <label class=lb>Esame</label><div class=row><input id=gex value="${esc(g.ex||'')}" placeholder="Es. Letteratura italiana" style="flex:3"><input id=gexd type=date value="${esc(g.exd||'')}" style="flex:2" title="Data dell'esame"></div>
+  <label class=lb>Primo mazzo</label><input id=gdk value="${esc(g.dk||'')}" placeholder="Es. Leopardi">
+  <label class=lb>Flashcard dall'IA <span class=m style="text-transform:none;letter-spacing:0">(facoltativo)</span></label><textarea id=gtx rows=5 placeholder="Incolla qui: una carta per riga, fronte;retro" oninput="gCount()">${esc(g.tx||'')}</textarea><div id=gtn class=gtn>${(()=>{const n=gParse(g.tx).length;return n?n+(n==1?' carta riconosciuta':' carte riconosciute'):''})()}</div>
+  <div class=gnav><button onclick="gGo(3)">Indietro</button><span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button onclick="gGo(5)">Lo farò dopo</button><button class=p onclick="gMake()">Crea</button></span></div>`;
+ if(i==5){const mk=view.gmade;b=`<div class=ct>${sealSvg(56)}</div><h3 class="sc ct">${nm?'Tutto pronto, '+esc(nm)+'.':'Tutto pronto.'}</h3>
+  ${mk?`<p class=ct style="margin-top:0">Ho creato ${mk.ex?`l'esame «${esc(mk.ex)}» e `:''}il mazzo «${esc(mk.dk)}»${mk.n?` con <b>${mk.n}</b> ${mk.n==1?'carta':'carte'}`:''}.${mk.n?'':' Ti porto lì: incolla le carte in «Importa in blocco».'}</p>`:''}
+  <div class=gmap><div><b>Oggi</b><span>lo studio del giorno, con l'obiettivo e i ripassi</span></div><div><b>Esami</b><span>esami, date e mazzi</span></div><div><b>Biblioteca</b><span>i PDF del libro e degli appunti</span></div><div><b>Impostazioni</b><span>nome, suoni e musica, backup</span></div></div>
+  <p class="m ct" style="margin:12px 0 0">Puoi rivedere questa guida quando vuoi da Impostazioni › Profilo.</p>
+  <div class=gnav><span></span><button class=p onclick="gEnd()">${mk?'Apri il mazzo':'Inizia a studiare'}</button></div>`}
+ return`<div class=ov><div class="box fr md gbox" style="max-width:600px;max-height:92vh;overflow:auto">${i<5?`<button class=gx onclick="gEnd()" title="Salta la guida" aria-label="Salta la guida">Salta</button>`:''}${dots}${b}</div></div>`}
+
+/* ---------- 3.16 · il tour con Pangur: passo per passo, sulle parti vere dell'app ---------- */
+const TQ=(sel,txt)=>{const L=[...document.querySelectorAll(sel)];return(txt?L.find(e=>e.textContent.includes(txt)):L[0])||null};
+const TNAV=k=>TQ(`nav.tabs a[onclick="go('${k}')"]`);
+const tNm=()=>(S.st.name||'').trim(),tCiao=()=>tNm()?', '+esc(tNm()):'';
+const tMob=()=>innerWidth<700;
+const tExam=()=>S.exams.find(e=>e.id==TOUR.eid),tDeck=()=>S.decks.find(d=>d.id==TOUR.did);
+function tFill(sel,v){const e=$(sel);if(e){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}}
+const TSTEPS=[
+ {c:1,mood:'happy',x:()=>`<b>Salve!</b> Io sono <b>Pangur</b>, il gatto dello Scriptorium. Ti accompagno alla scoperta dell'app, un passo alla volta: ci vorranno cinque minuti.<label class=lb style="margin-top:12px">Come ti chiami?</label><input id=tname value="${esc(tNm())}" placeholder="Il tuo nome" autocomplete="given-name" onkeydown="if(event.key=='Enter')tNext()">`,
+  btn:'Piacere!',leave:()=>{const e=$('#tname');if(e){S.st.name=e.value.trim();save();R()}}},
+ {pre:'oggi',t:()=>$('nav.tabs'),x:()=>`Piacere di conoscerti${tCiao()}! Questa è la <b>barra delle sezioni</b>: ${tMob()?'Oggi, Esami, Libri (la biblioteca), Indice, Numeri (le statistiche) e Altro (le impostazioni)':'Oggi, Esami, Biblioteca, Indice, Statistiche e Impostazioni'}. ${tMob()?'Sta sempre qui in basso':'Sta sempre qui in alto'}: da qui raggiungi tutto.`},
+ {pre:'oggi',t:()=>$('.hero'),x:()=>`Questa è la pagina <b>Oggi</b>, la tua scrivania. Il cerchio dorato conta i ripassi fatti rispetto all'<b>obiettivo del giorno</b>. Accanto vedi i giorni di studio di fila e il tuo <b>grado accademico</b>: si parte da Matricola e si sale studiando.`},
+ {pre:'oggi',t:()=>pgOk()?$('#pgslot'):null,skip:()=>!pgOk(),mood:'happy',x:()=>`E questo sono io, scolpito nel travertino. Mi trovi sempre qui: <b>trascinami</b> per farmi girare, è un ottimo antistress. Ogni tanto ti leggo una frase di un grande autore, e mentre studi faccio il tifo per te.`},
+ {pre:'oggi',do:1,t:()=>TNAV('esami'),x:()=>`Cominciamo dalle basi. Tutto parte da un <b>esame</b>: tocca <b>Esami</b>.`,ok:()=>view.n=='esami',auto:()=>go('esami')},
+ {do:1,start:()=>{TOUR.n0=S.exams.length},t:()=>{const e=$('#exn');return e&&e.closest('.box')},x:()=>`Scrivi il <b>nome dell'esame</b> (per esempio «Storia moderna») e scegli la <b>data</b>, poi premi <b>Aggiungi</b>. Con la data so quanti giorni mancano e distribuisco i ripassi fino a quel giorno.`,
+  ok:()=>S.exams.length>TOUR.n0,auto:()=>{tFill('#exn','Storia moderna');const d=new Date(Date.now()+60*DAY);$('#exd').value=d.toISOString().slice(0,10);addEx()},
+  leave:()=>{const e=S.exams[S.exams.length-1];if(e){TOUR.eid=e.id;TOUR.made.ex.push(e.id)}}},
+ {do:1,t:()=>{const e=$('#nd_'+TOUR.eid);return e&&e.closest('.row')},x:()=>`Perfetto. Dentro ogni esame metti i <b>mazzi di carte</b>: uno per capitolo o per argomento. Scrivi un nome, per esempio «Capitolo 1», e premi <b>Crea mazzo</b>.`,
+  ok:()=>view.n=='deck',auto:()=>{tFill('#nd_'+TOUR.eid,'Capitolo 1');addDeck(TOUR.eid,'')},leave:()=>{TOUR.did=view.id;TOUR.made.dk.push(view.id)}},
+ {deck:1,t:()=>$('.tile.big'),x:()=>`Questo è il tuo mazzo. Qui vedi quante carte contiene, quante sono da ripassare e quanto le ricordi. La <b>rotellina</b> in alto a destra apre le sue impostazioni.`},
+ {deck:1,do:1,t:()=>$('summary.ncs'),x:()=>`Adesso la prima carta. Tocca <b>+ Nuova carta</b>.`,ok:()=>{const d=$('details.ncd');return!!(d&&d.open)},auto:()=>{const d=$('details.ncd');if(d)d.open=true}},
+ {deck:1,do:1,start:()=>{const d=tDeck();TOUR.n0=d?d.cards.length:0},t:()=>$('#cform'),x:()=>`Ogni carta ha un <b>fronte</b>, la domanda, e un <b>retro</b>, la risposta. Scrivi una domanda che il professore potrebbe farti e la sua risposta, poi premi <b>Aggiungi carta</b>.`,
+  ok:()=>{const d=tDeck();return d&&d.cards.length>TOUR.n0},auto:()=>{tFill('#f','In che anno cade Costantinopoli?');tFill('#b','Nel 1453, conquistata dagli Ottomani di Maometto II');saveC()}},
+ {deck:1,start:()=>{const s=TQ('summary','Importa in blocco');if(s)s.parentElement.open=true},t:()=>{const s=TQ('summary','Importa in blocco');return s&&s.parentElement},mood:'happy',
+  x:()=>`Ora il trucco per non scrivere tutto a mano. <b>Fotografa le pagine</b> del libro, apri un'IA che legge le immagini (ChatGPT, Claude, Gemini…), allega le foto e incolla questa richiesta:<div class=tprompt>${esc(GPROMPT)}</div><button id=gcp class="sm" onclick="gCopy()">Copia la richiesta</button><p style="margin:10px 0 0">L'IA ti risponde con una carta per riga, fronte e retro separati da un punto e virgola. Copi tutto, lo incolli in questo riquadro e premi <b>Importa</b>. Ricontrolla sempre le carte: l'IA a volte sbaglia.</p>`},
+ {deck:1,t:()=>$('.modes'),x:()=>`Questi sono i <b>modi di studio</b>. <b>Studio adattivo</b> sceglie per te come farti ripassare ogni carta; <b>Flashcard</b> le fa girare; <b>Quiz</b> ti dà più risposte tra cui scegliere; <b>Scrivi</b> ti chiede di digitare la risposta. Il Quiz si sblocca quando hai almeno due carte; gli altri, come l'Orale o il Peripatetico, li scoprirai con il tempo.`},
+ {deck:1,do:1,t:()=>TQ('.modes button.mode','Flashcard'),x:()=>`Proviamo subito. Tocca <b>Flashcard</b>.`,ok:()=>view.n=='run'&&run&&run.m=='fc',auto:()=>startDeck('fc')},
+ {do:1,t:()=>$('.fc'),x:()=>`Leggi la domanda e prova a rispondere <b>a mente</b>. Poi tocca la carta per girarla${tMob()?'':' (oppure premi la barra spaziatrice)'}.`,ok:()=>!run||run.shown||run.end,auto:()=>flip()},
+ {do:1,start:()=>{TOUR.cid=run&&run.cur&&run.cur.c.id},t:()=>$('#ga'),x:()=>`Ora sii sincero: <b>Non lo so</b>, <b>Incerto</b> o <b>Lo so</b>. In base alla risposta decido quando riproportela: le carte difficili tornano presto, quelle che sai più avanti, proprio quando stai per dimenticarle.`,
+  ok:()=>!run||run.end||!run.cur||run.cur.c.id!=TOUR.cid||!run.shown,auto:()=>grade(2)},
+ {c:1,mood:'happy',x:()=>`Bravo${tCiao()}! Hai fatto il tuo primo ripasso. Una sessione va avanti finché ci sono carte da vedere; la <b>X</b> in alto la chiude quando vuoi. Torniamo alla scrivania.`,btn:'Torniamo a Oggi',leave:()=>{if(run)quit(true);view={n:'oggi'};R();scrollTo(0,0)}},
+ {pre:'oggi',t:()=>{const g=$('.gostudy');return g&&(g.querySelector('button.p')||g)},x:()=>`Ecco il pulsante più importante: <b>Inizia lo studio di oggi</b>. Ogni giorno raccolgo qui le carte di tutti i tuoi esami che hanno bisogno di un ripasso, nel momento giusto per non dimenticarle. Tu aprilo e studia: al resto penso io.`},
+ {pre:'oggi',t:()=>{const e=$('.exr');return e&&e.parentElement},skip:()=>!$('.exr'),x:()=>`Qui sotto ci sono i <b>prossimi esami</b>, con i giorni che mancano e quanto li ricordi. Tocca un esame per studiare solo quello.`},
+ {pre:'oggi',t:()=>TNAV('lib'),x:()=>`<b>Biblioteca</b>${tMob()?' (Libri)':''}: carica i PDF del libro e degli appunti. Li leggi qui dentro, li colleghi ai mazzi e li apri con un tocco anche mentre studi.`},
+ {pre:'oggi',t:()=>TNAV('idx'),x:()=>`<b>Indice</b>: tutti i nomi e i concetti che compaiono nelle tue carte, in ordine alfabetico, come l'indice in fondo a un libro.`},
+ {pre:'oggi',t:()=>TNAV('stats'),x:()=>`<b>Statistiche</b>${tMob()?' (Numeri)':''}: i giorni in cui hai studiato, i ripassi in arrivo, le carte più ostiche e quanto ricordi di ogni esame.`},
+ {pre:'oggi',t:()=>$('.tools'),x:()=>`Quassù ci sono tre pulsanti. La <b>clessidra</b> avvia una sessione di concentrazione con le pause. Il pulsante dei <b>suoni</b> apre l'atmosfera: pioggia, camino, mare, e anche musica lo-fi o jazz per studiare. La <b>luna</b> passa dal tema scuro a quello chiaro.`},
+ {c:1,x:()=>`Quando avrai più carte, prova il <b>palazzo della memoria</b>: lo trovi nella pagina di ogni mazzo. È il metodo degli antichi oratori: ogni concetto abita un luogo di un palazzo che puoi visitare, anche in 3D. E io ci cammino dentro con te.`},
+ {pre:'oggi',t:()=>TNAV('set'),x:()=>`Nelle <b>Impostazioni</b>${tMob()?' (Altro)':''} cambi il nome, l'obiettivo del giorno, i suoni e fai il <b>backup</b> dei tuoi dati. Lì trovi anche questo tour, se vorrai rifarlo.`},
+ {c:1,mood:'happy',last:1,x:()=>`Ecco tutto${tCiao()}! Ricorda: poche carte ogni giorno valgono più di tante la sera prima dell'esame. Io ti aspetto qui. <i>Repetita iuvant.</i>`+(TOUR.replay&&(TOUR.made.ex.length||TOUR.made.dk.length)?`<p class=m style="margin:10px 0 0">Durante il tour hai creato un esame e un mazzo di prova. Vuoi tenerli?</p>`:''),
+  btns:()=>TOUR.replay&&(TOUR.made.ex.length||TOUR.made.dk.length)?`<button onclick="tEnd(true)">Elimina le prove</button><button class=p onclick="tEnd()">Tienili</button>`:`<button class=p onclick="tEnd()">Inizia a studiare</button>`}
+];
+let TOUR=null;
+const PGT=mood=>`<svg viewBox="14 6 78 92" class=tcat aria-hidden=true><path d="M30,95 C22,95 18,85 22,72 C26,58 30,50 34,44 C30,38 30,30 33,24 L31,12 L39,19 C42,18 46,18 49,19 L56,11 L56,24 C59,30 58,38 53,43 C60,52 66,66 66,80 C66,90 62,95 55,95 Z" fill="#e9e0ca" stroke="#8a7a5e" stroke-width="1.3"/><path d="M60,93 C80,96 88,84 79,76" fill="none" stroke="#e9e0ca" stroke-width="7" stroke-linecap="round"/><path d="M60,93 C80,96 88,84 79,76" fill="none" stroke="#8a7a5e" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 9 40"/>${mood=='happy'?'<path d="M36.5,30.5 q2.5,-2.6 5,0 M45.5,30.5 q2.5,-2.6 5,0" fill="none" stroke="#3d5a40" stroke-width="1.6" stroke-linecap="round"/>':'<ellipse cx="39" cy="30" rx="2.6" ry="2" fill="#4f7a52"/><ellipse cx="48" cy="30" rx="2.6" ry="2" fill="#4f7a52"/><circle cx="39.6" cy="29.4" r=".7" fill="#fff"/><circle cx="48.6" cy="29.4" r=".7" fill="#fff"/>'}<path d="M42,34.5 l1.5,1.2 l1.5,-1.2" fill="none" stroke="#a4786a" stroke-width="1.1" stroke-linecap="round"/><path d="M33,35 l-7,-1 M33,36.5 l-7,1.5 M54,35 l7,-1 M54,36.5 l7,1.5" stroke="#b8ab90" stroke-width=".6"/></svg>`;
+function tourStart(replay){if(view.modal)view.modal=null;if(run)quit(true);TOUR={i:0,replay:!!replay,made:{ex:[],dk:[]},n0:0};view={n:'oggi'};R();scrollTo(0,0);
+ let w=$('#tour');if(!w){w=document.createElement('div');w.id='tour';document.body.appendChild(w)}
+ w.innerHTML=`<div class=tdim></div><div class=tspot></div><div class=tb></div><div class=tb></div><div class=tb></div><div class=tb></div><div class=tcur><svg width=30 height=30 viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10.5 19z" fill="#f3d892" stroke="#3a2816" stroke-width="1.3" stroke-linejoin="round"/></svg></div><div class=tcard><div class=tpg></div><div class=tbub><div class=ttx></div><div class=tbt></div></div></div>`;
+ w.style.display='block';tShow();clearInterval(TOUR.iv);TOUR.iv=setInterval(tTick,300);addEventListener('scroll',tPos,{passive:true});addEventListener('resize',tPos)}
+function tStep(){return TSTEPS[TOUR.i]}
+function tShow(){const s=tStep();if(!s)return tEnd();
+ if(s.skip&&s.skip()){TOUR.i++;return tShow()}
+ if(s.pre&&view.n!=s.pre){view={n:s.pre};R();scrollTo(0,0)}
+ if(s.deck&&TOUR.did&&(view.n!='deck'||view.id!=TOUR.did)&&tDeck()){openD(TOUR.did)}
+ if(s.start)s.start();
+ const w=$('#tour'),k=w.querySelector('.tcard');k.classList.remove('in');void k.offsetWidth;k.classList.add('in');
+ w.querySelector('.tpg').innerHTML=PGT(s.mood);
+ w.querySelector('.ttx').innerHTML=s.x();
+ const step=`<span class=tnum>${TOUR.i+1} di ${TSTEPS.length}</span>`;
+ w.querySelector('.tbt').innerHTML=s.btns?`${step}<span class=tgo>${s.btns()}</span>`:s.do?`${step}<span class=tgo><button class=sm onclick="tAuto()">Fallo tu per me</button></span>`:`${step}<span class=tgo>${TOUR.i==0?'<button class="sm tsk" onclick="tEnd()">Salta il tour</button>':''}<button class="p sm" onclick="tNext()">${s.btn||'Avanti'}</button></span>`;
+ TOUR.el=null;const t=s.t&&s.t();if(t){t.scrollIntoView({block:'center',behavior:'smooth'})}
+ setTimeout(tPos,30);setTimeout(tPos,380);setTimeout(tPos,800);const inp=w.querySelector('input');if(inp)setTimeout(()=>inp.focus(),250)}
+function tNext(){const s=tStep();if(s&&s.leave)s.leave();TOUR.i++;tShow()}
+function tAuto(){const s=tStep();if(s&&s.auto){s.auto();setTimeout(tTick,60)}}
+function tTick(){if(!TOUR)return;const s=tStep();if(!s)return;if(s.do&&s.ok&&s.ok()){tNext();return}tPos()}
+function tPos(){if(!TOUR)return;const s=tStep(),w=$('#tour');if(!s||!w)return;const t=s.t?s.t():null,vw=innerWidth,vh=innerHeight,k=w.querySelector('.tcard'),sp=w.querySelector('.tspot'),dm=w.querySelector('.tdim'),cu=w.querySelector('.tcur'),B=[...w.querySelectorAll('.tb')];
+ const cw=Math.min(400,vw-24);k.style.width=cw+'px';const ch=k.offsetHeight;
+ let r=t&&t.getBoundingClientRect();if(r&&(r.width<2||r.height<2))r=null;
+ if(!r){sp.style.display='none';dm.style.display='block';cu.style.opacity=0;k.style.left=((vw-cw)/2)+'px';k.style.top=Math.max(12,(vh-ch)/2)+'px';k.dataset.side='c';
+  B.forEach((b,i)=>{b.style.cssText=i?'display:none':'left:0;top:0;width:100vw;height:100vh'});return}
+ dm.style.display='none';sp.style.display='block';const P=8,x=Math.max(4,r.left-P),y=Math.max(4,r.top-P),x2=Math.min(vw-4,r.right+P),y2=Math.min(vh-4,r.bottom+P);
+ Object.assign(sp.style,{left:x+'px',top:y+'px',width:(x2-x)+'px',height:(y2-y)+'px'});sp.classList.toggle('do',!!s.do);
+ if(s.do){B[0].style.cssText=`left:0;top:0;width:100vw;height:${y}px`;B[1].style.cssText=`left:0;top:${y2}px;width:100vw;height:${Math.max(0,vh-y2)}px`;B[2].style.cssText=`left:0;top:${y}px;width:${x}px;height:${y2-y}px`;B[3].style.cssText=`left:${x2}px;top:${y}px;width:${Math.max(0,vw-x2)}px;height:${y2-y}px`}
+ else B.forEach((b,i)=>{b.style.cssText=i?'display:none':'left:0;top:0;width:100vw;height:100vh'});
+ let top,side;const below=vh-y2,above=y;if(below>=ch+18){top=y2+12;side='b'}else if(above>=ch+18){top=y-ch-12;side='a'}else{top=below>above?vh-ch-12:12;side=below>above?'b':'a'}
+ let left=Math.min(vw-cw-12,Math.max(12,(x+x2)/2-cw/2));k.style.left=left+'px';k.style.top=top+'px';k.dataset.side=side;
+ if(s.do){cu.style.opacity=1;cu.style.transform=`translate(${Math.round((x+x2)/2-6)}px,${Math.round((y+y2)/2-4)}px)`}else cu.style.opacity=0}
+function tEnd(del){const T=TOUR;TOUR=null;clearInterval(T&&T.iv);removeEventListener('scroll',tPos);removeEventListener('resize',tPos);const w=$('#tour');if(w){w.style.display='none';w.innerHTML=''}
+ S.st.onb=1;if(del&&T){S.decks=S.decks.filter(d=>!T.made.dk.includes(d.id));S.exams=S.exams.filter(e=>!T.made.ex.includes(e.id))}save();if(run)quit(true);view={n:'oggi'};R();scrollTo(0,0)}
+addEventListener('keydown',e=>{if(TOUR&&e.key=='Escape'){e.stopPropagation();tEnd()}},true);
+
 /* ---------- suoni: motore ---------- */
 let AC=null,NB=null,SND={},AMBN={},SCH=null,SCRUN=false,CLK=0;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state=='suspended')AC.resume();return AC}
@@ -3705,9 +3871,11 @@ function rGold(){if(!rwOn())return;const a=aud();if(!a)return;const t=a.currentT
 function rRank(){if(!rwOn())return;const a=aud();if(!a)return;const t=a.currentTime+.05;[[293.66,369.99,440],[392,493.88,587.33],[440,554.37,659.25],[587.33,739.99,880]].forEach((ch,i)=>ch.forEach(f=>bell(a,f,t+i*.32,.05,2.4)))}
 function rNudge(){if(S.st.mute)return;const a=aud();if(!a)return;const t=a.currentTime+.01;bell(a,880,t,.045,2.2);bell(a,1174.66,t+.2,.035,2.4)}
 /* atmosfere sonore */
-const LAY={brown:'Rumore marrone',rain:'Pioggia sui vetri',fire:'Camino',clock:'Orologio a pendolo',lib:'Sala di lettura'};
-const LAYG={brown:.5,rain:.55,fire:.6,clock:1,lib:.55};
-const SCP=[['Biblioteca notturna',{brown:0,rain:.45,fire:.25,clock:.12,lib:.2}],['Temporale a Oxford',{brown:.2,rain:.85,fire:0,clock:0,lib:.1}],['Camino nello studio',{brown:0,rain:0,fire:.7,clock:.18,lib:.15}],['Solo rumore marrone',{brown:.6,rain:0,fire:0,clock:0,lib:0}],['Sala di lettura',{brown:0,rain:0,fire:0,clock:.3,lib:.4}]];
+const LAY={brown:'Rumore marrone',rain:'Pioggia sui vetri',fire:'Camino',clock:'Orologio a pendolo',lib:'Sala di lettura',heat:'Stufetta a ventola',plane:'Aereo a elica',falls:'Cascata in lontananza',sea:'Mare',wind:'Vento',crick:'Grilli d\'estate',train:'Treno notturno',roof:'Pioggia sul tetto, da dentro casa',thund:'Tuoni in lontananza',brook:'Ruscello nel bosco',lofi:'Lo-fi',jazz:'Jazz da caffè',piano:'Pianoforte lento'};
+const LAYM=['lofi','jazz','piano'];
+const LAYIN=['brown','rain','roof','fire','clock','lib','heat'];
+const LAYG={brown:.5,rain:.55,fire:.6,clock:1,lib:.55,heat:.5,plane:.5,falls:.5,sea:.5,wind:.5,crick:.5,train:.5,roof:.5,thund:.55,brook:1.45,lofi:1.1,jazz:.9,piano:2.3};
+const SCP=[['Biblioteca notturna',{brown:0,rain:.45,fire:.25,clock:.12,lib:.2}],['Temporale a Oxford',{brown:.2,rain:.85,fire:0,clock:0,lib:.1}],['Camino nello studio',{brown:0,rain:0,fire:.7,clock:.18,lib:.15}],['Solo rumore marrone',{brown:.6,rain:0,fire:0,clock:0,lib:0}],['Sala di lettura',{brown:0,rain:0,fire:0,clock:.3,lib:.4}],['Notte d\'inverno',{heat:.55,wind:.35,clock:.15}],['In volo',{plane:.7}],['Sulla scogliera',{sea:.75,wind:.3}],['Rifugio di montagna',{falls:.5,fire:.4,wind:.2}],['Notte d\'estate',{crick:.6,sea:.2}],['Treno nella notte',{train:.7,rain:.3}],['Pioggia sul tetto',{roof:.75}],['Temporale, al riparo',{roof:.6,thund:.55,fire:.2}],['Ruscello nel bosco',{brook:.6,wind:.15}],['Lo-fi e pioggia',{lofi:.6,roof:.35}],['Caffè jazz',{jazz:.6,lib:.2,rain:.15}],['Pianoforte di notte',{piano:.55,rain:.3,clock:.08}]];
 function nzBuf(a,kind,sec){const len=Math.floor(a.sampleRate*sec),b=a.createBuffer(2,len,a.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
  for(let i=0;i<len;i++){const w=Math.random()*2-1;if(kind=='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}else{b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}}
  const fd=Math.floor(a.sampleRate*.25);for(let i=0;i<fd;i++){const g=i/fd;d[i]=d[i]*g+d[len-fd+i]*(1-g)}for(let i=0;i<fd;i++)d[len-fd+i]=d[len-fd+i]}return b}
@@ -3716,17 +3884,112 @@ function layer(k){if(AMBN[k])return AMBN[k];const a=aud();const g=a.createGain()
  if(k=='rain'){const x=src('pink',9);x.connect(flt('highpass',450)).connect(flt('lowpass',6000)).connect(g);x.start()}
  if(k=='fire'){const x=src('brown',8);x.connect(flt('lowpass',300)).connect(g);x.start()}
  if(k=='lib'){const x=src('pink',10);const sg=a.createGain();sg.gain.value=.6;x.connect(flt('lowpass',360)).connect(sg).connect(g);x.start()}
+ const gn=v=>{const x=a.createGain();x.gain.value=v;return x},osc=(type,f)=>{const o=a.createOscillator();o.type=type;o.frequency.value=f;o.start();return o},lfo=(f,depth,param)=>{const o=osc('sine',f),d=gn(depth);o.connect(d).connect(param)};
+ /* stufetta: soffio largo, ronzio del motore a 100 Hz, la ventola che ondeggia appena */
+ if(k=='heat'){const x=src('pink',9),ng=gn(.9);x.connect(flt('highpass',140)).connect(flt('lowpass',3400)).connect(ng).connect(g);x.start();lfo(.85,.05,ng.gain);
+  [[100,.05],[200,.022],[300,.009]].forEach(([f,v])=>osc('sine',f).connect(gn(v)).connect(g))}
+ /* cabina di un bimotore: rombo basso, due eliche appena stonate che battono tra loro */
+ if(k=='plane'){const r=src('brown',10);r.connect(flt('lowpass',230)).connect(gn(1.1)).connect(g);r.start();
+  [91.5,92.7].forEach(f=>{const o=osc('sawtooth',f),lp=flt('lowpass',280);lp.Q.value=.7;o.connect(lp).connect(gn(.05)).connect(g)});
+  const m=src('pink',8),mg=gn(.22);m.connect(flt('bandpass',650)).connect(mg).connect(g);m.start();lfo(1.2,.08,mg.gain);
+  const h=src('pink',9);h.connect(flt('highpass',2600)).connect(gn(.06)).connect(g);h.start()}
+ /* cascata lontana: un rombo continuo senza acuti, che respira piano */
+ if(k=='falls'){const x=src('pink',12),fg=gn(1);x.connect(flt('highpass',70)).connect(flt('lowpass',950)).connect(fg).connect(g);x.start();lfo(.05,.08,fg.gain);
+  const y=src('brown',10);y.connect(flt('lowpass',320)).connect(gn(.6)).connect(g);y.start()}
+ /* mare: risacca di fondo, onde che montano, si rompono e lasciano la schiuma */
+ if(k=='sea'){const b=src('brown',11);b.connect(flt('lowpass',380)).connect(gn(.35)).connect(g);b.start();
+  const w=src('pink',10);L.wf=flt('lowpass',350);L.wg=gn(.0001);w.connect(L.wf).connect(L.wg).connect(g);w.start();
+  const f=src('pink',9);L.fg=gn(.0001);f.connect(flt('highpass',1600)).connect(L.fg).connect(g);f.start();L.nx=0}
+ /* vento: un soffio che cambia altezza e forza a raffiche */
+ if(k=='wind'){const x=src('pink',10);L.wb=flt('bandpass',500);L.wb.Q.value=1.3;L.wg=gn(.6);x.connect(L.wb).connect(L.wg).connect(g);x.start();
+  const y=src('brown',9);y.connect(flt('lowpass',200)).connect(gn(.35)).connect(g);y.start();L.nx=0}
+ /* grilli: tre grilli a distanze diverse, ognuno col suo ritmo */
+ if(k=='crick'){const x=src('pink',10);x.connect(flt('lowpass',900)).connect(gn(.05)).connect(g);x.start();
+  L.c=[[4350,-.6,.82],[4720,.45,.67],[5080,.05,1.05]].map(([f,p,per])=>{const pn=a.createStereoPanner?a.createStereoPanner():null,v=gn(p==.05?.55:1);if(pn){pn.pan.value=p;v.connect(pn).connect(g)}else v.connect(g);return{f,per,o:v,nx:0}})}
+ /* treno: rombo delle carrozze e il ta-tam delle ruote sulle giunzioni */
+ if(k=='train'){const r=src('brown',10);r.connect(flt('lowpass',190)).connect(gn(1)).connect(g);r.start();
+  const m=src('pink',9),mg=gn(.22);m.connect(flt('bandpass',460)).connect(mg).connect(g);m.start();lfo(.31,.05,mg.gain);L.nx=0}
+ /* pioggia sentita da dentro casa: fruscio ovattato dal tetto, gocce sorde sulle tegole, la grondaia che gocciola */
+ if(k=='roof'){const x=src('pink',10),rg=gn(.9);x.connect(flt('highpass',110)).connect(flt('lowpass',1050)).connect(rg).connect(g);x.start();lfo(.035,.12,rg.gain);
+  const y=src('brown',9);y.connect(flt('lowpass',260)).connect(gn(.45)).connect(g);y.start();L.nx=0}
+ /* tuoni lontani: rombi bassi e lunghi, a intervalli irregolari */
+ if(k=='thund'){const y=src('brown',9);y.connect(flt('lowpass',110)).connect(gn(.12)).connect(g);y.start();L.buf=nzBuf(a,'brown',8);L.nx=a.currentTime+2.5}
+ /* ruscello: acqua che corre sui sassi, gorgoglii e bollicine */
+ if(k=='brook'){const x=src('pink',10);const bp=flt('bandpass',1500);bp.Q.value=.6;x.connect(bp).connect(gn(.55)).connect(g);x.start();
+  const y=src('pink',9);y.connect(flt('highpass',3200)).connect(gn(.1)).connect(g);y.start()}
+ /* musica: suonata dall'app nota per nota, sempre diversa */
+ if(k=='lofi'){L.bus=flt('lowpass',2600);L.bus.Q.value=.4;L.bus.connect(g);const v=src('pink',7);v.connect(flt('highpass',2200)).connect(gn(.025)).connect(g);v.start();L.nx=0;L.st=0}
+ if(k=='jazz'||k=='piano'){L.bus=gn(1);L.bus.connect(g);L.nx=0;L.st=0;L.mel=k=='jazz'?74:71}
  AMBN[k]=L;return L}
 const scActive=()=>!S.st.mute&&(S.st.scOn||SCRUN);
 const ambLevel=k=>scActive()?(S.st.sc[k]||0):0;
 function scApply(){const any=Object.keys(LAY).some(k=>ambLevel(k)>0);if(!any&&!AC)return;const a=aud();if(!a)return;
  Object.keys(LAY).forEach(k=>{const v=ambLevel(k);if(v>0||AMBN[k])layer(k).g.gain.setTargetAtTime(v*LAYG[k],a.currentTime,.7)});
  if(any&&!SCH)SCH=setInterval(scTick,90);if(!any&&SCH){clearInterval(SCH);SCH=null}}
-function scTick(){const a=AC;if(!a||!scActive())return;const t=a.currentTime;
+function scTick(){const a=AC;if(!a||!scActive())return;const t=a.currentTime;musTick(a,t);
  const r=ambLevel('rain');if(r>0){const n=Math.random()<.6*r?1+Math.floor(Math.random()*2):0;for(let i=0;i<n;i++)nz(a,AMBN.rain.g,t+Math.random()*.09,.01+Math.random()*.025,.2+Math.random()*.5,'bandpass',1800+Math.random()*4200,5+Math.random()*5)}
  const fi=ambLevel('fire');if(fi>0&&Math.random()<.25*fi){nz(a,AMBN.fire.g,t+Math.random()*.08,.004+Math.random()*.025,.5+Math.random()*1.2,'highpass',900+Math.random()*2600,1);if(Math.random()<.25)nz(a,AMBN.fire.g,t+.02+Math.random()*.05,.006,.5,'bandpass',600+Math.random()*500,2)}
  const c=ambLevel('clock');if(c>0){const p=performance.now();if(p-CLK>=1000){CLK=p-Math.min(200,p-CLK-1000);const tk=Math.round(p/1000)%2,L=layer('clock');tone(a,L.g,tk?1900:1600,t+.01,.045,.12,'sine',.001);nz(a,L.g,t+.01,.014,.22,'bandpass',tk?3300:2700,4);tone(a,L.g,tk?240:210,t+.01,.08,.05,'sine',.002)}}
- const lb=ambLevel('lib');if(lb>0&&Math.random()<.0011*(.5+lb))pageTo(a,AMBN.lib.g,t,.25+Math.random()*.2)}
+ const lb=ambLevel('lib');if(lb>0&&Math.random()<.0011*(.5+lb))pageTo(a,AMBN.lib.g,t,.25+Math.random()*.2)
+ if(ambLevel('heat')>0&&Math.random()<.0025)nz(a,AMBN.heat.g,t+Math.random()*.08,.006,.25,'highpass',3200,1);
+ const se=AMBN.sea;if(ambLevel('sea')>0&&se&&t>=se.nx){const P=7.5+Math.random()*5,pk=.55+Math.random()*.55,up=P*(.38+Math.random()*.12),t1=t+up;
+  [se.wg.gain,se.wf.frequency,se.fg.gain].forEach(p=>p.cancelScheduledValues(t));
+  se.wg.gain.setTargetAtTime(pk,t,up/2.6);se.wf.frequency.setTargetAtTime(700+pk*1500,t,up/2.2);
+  se.wg.gain.setTargetAtTime(.06,t1,(P-up)/3.2);se.wf.frequency.setTargetAtTime(320,t1,(P-up)/3);
+  se.fg.gain.setTargetAtTime(.28*pk,t1-.3,.5);se.fg.gain.setTargetAtTime(.0001,t1+1.2,1.4);se.nx=t+P}
+ const wi=AMBN.wind;if(ambLevel('wind')>0&&wi&&t>=wi.nx){wi.nx=t+1+Math.random()*2.6;wi.wb.frequency.setTargetAtTime(280+Math.random()*950,t,1.3);wi.wg.gain.setTargetAtTime(.3+Math.random()*.8,t,1.1)}
+ const cr=AMBN.crick;if(ambLevel('crick')>0&&cr)cr.c.forEach(c=>{if(c.nx<t)c.nx=t+Math.random()*c.per;while(c.nx<t+.2){const n=Math.random()<.15?4:3;for(let j=0;j<n;j++){const ts=c.nx+j*.048,o=a.createOscillator(),e=a.createGain();o.frequency.value=c.f*(1+(Math.random()-.5)*.004);e.gain.setValueAtTime(.0001,ts);e.gain.exponentialRampToValueAtTime(.12,ts+.006);e.gain.exponentialRampToValueAtTime(.0001,ts+.026);o.connect(e).connect(c.o);o.start(ts);o.stop(ts+.03)}c.nx+=c.per*(.92+Math.random()*.16)}});
+ const rf=AMBN.roof,rl=ambLevel('roof');if(rl>0&&rf){const n=Math.random()<.95?2+Math.floor(Math.random()*3*rl+.5):0;for(let i=0;i<n;i++)nz(a,rf.g,t+Math.random()*.09,.012+Math.random()*.03,.12+Math.random()*.22,'bandpass',420+Math.random()*900,2.4);
+  if(t>=rf.nx){const td=t+Math.random()*.08,o=a.createOscillator(),e=a.createGain(),f0=850+Math.random()*350;o.frequency.setValueAtTime(f0,td);o.frequency.exponentialRampToValueAtTime(f0*.52,td+.06);e.gain.setValueAtTime(.0001,td);e.gain.exponentialRampToValueAtTime(.05+Math.random()*.04,td+.004);e.gain.exponentialRampToValueAtTime(.0001,td+.09);o.connect(e).connect(rf.g);o.start(td);o.stop(td+.1);rf.nx=t+(Math.random()<.25?.35:.8+Math.random()*2.4)}}
+ const th=AMBN.thund;if(ambLevel('thund')>0&&th&&t>=th.nx){const s0=a.createBufferSource(),lp=a.createBiquadFilter(),e=a.createGain(),T=t+.05,pk=.55+Math.random()*.6,at=.5+Math.random()*1.1,ln=5+Math.random()*3;s0.buffer=th.buf;lp.type='lowpass';lp.frequency.value=110+Math.random()*130;
+  e.gain.setValueAtTime(.0001,T);e.gain.exponentialRampToValueAtTime(pk*.6,T+at*.5);e.gain.exponentialRampToValueAtTime(pk*.35,T+at*.8);e.gain.exponentialRampToValueAtTime(pk,T+at);e.gain.exponentialRampToValueAtTime(pk*.4,T+at+ln*.35);e.gain.exponentialRampToValueAtTime(.0001,T+at+ln);
+  s0.connect(lp).connect(e).connect(th.g);s0.start(T,Math.random(),Math.min(7.9,at+ln+.1));th.nx=t+16+Math.random()*32}
+ const bk=AMBN.brook,bl=ambLevel('brook');if(bl>0&&bk){const n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++)nz(a,bk.g,t+Math.random()*.09,.03+Math.random()*.06,.12+Math.random()*.3,'bandpass',650+Math.random()*2000,5+Math.random()*6);
+  if(Math.random()<.4){const tb=t+Math.random()*.08,o=a.createOscillator(),e=a.createGain(),f0=320+Math.random()*380;o.frequency.setValueAtTime(f0,tb);o.frequency.exponentialRampToValueAtTime(f0*2.1,tb+.035);e.gain.setValueAtTime(.0001,tb);e.gain.exponentialRampToValueAtTime(.035+Math.random()*.03,tb+.005);e.gain.exponentialRampToValueAtTime(.0001,tb+.045);o.connect(e).connect(bk.g);o.start(tb);o.stop(tb+.05)}}
+ const tr=AMBN.train;if(ambLevel('train')>0&&tr){if(tr.nx<t)tr.nx=t+.05;while(tr.nx<t+.2){const T=tr.nx;[0,.15,1.02,1.17].forEach((d,j)=>{const te=T+d,v=j%2?.8:1;nz(a,tr.g,te,.06,.75*v,'bandpass',620+Math.random()*120,1.4);tone(a,tr.g,88+Math.random()*10,te,.13,.3*v,'sine',.003);nz(a,tr.g,te+.004,.018,.12*v,'highpass',2600,1)});tr.nx+=2.15+Math.random()*.06}}}
+/* ---------- 3.14 · musica generata: lo-fi, jazz, pianoforte ---------- */
+const mtof=m=>440*Math.pow(2,(m-69)/12),pick=x=>x[Math.floor(Math.random()*x.length)],rnd=(a,b)=>a+Math.random()*(b-a);
+function mEnv(a,g,t,v,at,dec,sus,dur){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*sus),t+at+dec);g.gain.exponentialRampToValueAtTime(.0001,Math.max(t+dur,t+at+dec+.03))}
+function mPiano(a,out,m,t,v,dur){const f=mtof(m),br=Math.max(.35,1.25-(m-48)/40);dur=dur||2;
+ [[1,1],[2,.38],[3,.16],[4,.09],[5,.05]].forEach(([h,amp],i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f*h*(1+.00035*h*h);mEnv(a,g,t,v*amp*br,.003,.06+.04/h,.45,t+dur/(1+i*.7)-t);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.05)});
+ nz(a,out,t,.012,v*.25,'bandpass',2400,1.5)}
+function mRhodes(a,out,m,t,v,dur){const f=mtof(m),c=a.createOscillator(),md=a.createOscillator(),mg=a.createGain(),g=a.createGain();c.frequency.value=f;md.frequency.value=f;
+ mg.gain.setValueAtTime(f*1.1,t);mg.gain.exponentialRampToValueAtTime(f*.04,t+.45);md.connect(mg).connect(c.frequency);mEnv(a,g,t,v,.006,.35,.35,dur);c.connect(g).connect(out);[c,md].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
+function mBass(a,out,m,t,v,dur){const f=mtof(m),o=a.createOscillator(),o2=a.createOscillator(),lp=a.createBiquadFilter(),g=a.createGain();o.type='triangle';o.frequency.value=f;o2.frequency.value=f;lp.type='lowpass';
+ lp.frequency.setValueAtTime(1100,t);lp.frequency.exponentialRampToValueAtTime(240,t+.22);mEnv(a,g,t,v,.01,.16,.45,dur);o.connect(lp);o2.connect(lp);lp.connect(g).connect(out);[o,o2].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
+function mKick(a,out,t,v){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(125,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);mEnv(a,g,t,v,.003,.08,.4,.38);o.connect(g).connect(out);o.start(t);o.stop(t+.42)}
+const ROOT=36;
+/* lo-fi: quattro accordi di settima che girano piano, batteria morbida, fruscio di vinile */
+const LOFI=[[41,[57,60,64,67]],[40,[55,59,62,64]],[38,[53,57,60,64]],[36,[52,55,59,62]],[45,[55,60,64,67]],[40,[55,59,62,64]],[38,[53,57,60,65]],[43,[53,57,59,62]]];
+function lofiStep(a,L,T,s16){const o=L.bus,st=L.st%128,bar=Math.floor(st/16),s=st%16,ch=LOFI[bar%8],sw=s%2?s16*.18:0,t=T+sw;
+ if(s==0)ch[1].forEach((m,i)=>mRhodes(a,o,m,t+i*.014,.05,s16*15));
+ if(s==10&&Math.random()<.35)ch[1].forEach((m,i)=>mRhodes(a,o,m,t+i*.01,.03,s16*5));
+ if(s==0)mBass(a,o,ch[0],t,.24,s16*6);if(s==7&&Math.random()<.6)mBass(a,o,ch[0]+(Math.random()<.5?7:12),t,.18,s16*3);if(s==11)mBass(a,o,ch[0],t,.22,s16*4);
+ if(s==0||s==10||(s==7&&Math.random()<.4))mKick(a,o,t,.38);
+ if(s==4||s==12){nz(a,o,t,.17,.34,'bandpass',1700,.9);tone(a,o,185,t,.09,.12,'triangle',.002)}
+ if(s%2==0&&Math.random()<.92)nz(a,o,t,.035,rnd(.05,.1),'highpass',7600,1);
+ if(s%2==0&&Math.random()<.13){const m=pick(ch[1])+12;mRhodes(a,o,m,t,.04,s16*7)}
+ if(Math.random()<.06)nz(a,L.g,t+Math.random()*s16,.003,rnd(.15,.4),'highpass',2600,1)}
+/* jazz: trio con il contrabbasso che cammina, il piatto ride in swing e il pianoforte che accompagna e improvvisa */
+const JZ=[[38,'m7'],[43,'7'],[36,'maj7'],[36,'maj7'],[40,'m7b5'],[45,'7'],[38,'m7'],[38,'m7'],[43,'m7'],[36,'7'],[41,'maj7'],[41,'maj7'],[40,'m7b5'],[45,'7'],[38,'m7'],[43,'7']];
+const QL={m7:[0,3,7,10],'7':[0,4,7,10],maj7:[0,4,7,11],m7b5:[0,3,6,10]},VC={m7:[3,10,14],'7':[4,10,14],maj7:[4,11,14],m7b5:[3,6,10]},SC={m7:[0,2,3,5,7,9,10],'7':[0,2,4,5,7,9,10],maj7:[0,2,4,5,7,9,11],m7b5:[0,1,3,5,6,8,10]};
+const near=(m,lo,hi)=>{while(m<lo)m+=12;while(m>hi)m-=12;return m};
+function jazzBeat(a,L,T,bt){const o=L.bus,st=L.st%64,bar=Math.floor(st/4),b=st%4,[r,q]=JZ[bar%16],nx=JZ[(bar+1)%16][0],sw=bt*2/3;
+ const root=near(r,36,47),tones=QL[q];let bm=b==0?root:b==3?near(nx,36,47)+(Math.random()<.5?1:-1):root+pick(tones.slice(1));
+ mBass(a,o,bm,T,.21,bt*.95);
+ nz(a,o,T,.26,b%2?.11:.14,'bandpass',6800,1.4);if(b%2)nz(a,o,T+sw,.18,.07,'bandpass',7200,1.4);
+ if(b%2)nz(a,o,T,.03,.07,'highpass',5200,1);if(b%2&&Math.random()<.5)nz(a,o,T,.22,.05,'bandpass',2600,.7);
+ if(b==0){L.cp=pick([[0],[1+2/3],[2/3,2+2/3],[1+2/3,3+2/3],[2+2/3],[1,3]]);L.ph=Math.random()<.5}
+ (L.cp||[]).forEach(p=>{if(Math.floor(p)!=b)return;const tp=T+(p-b)*bt;VC[q].forEach(iv=>mPiano(a,o,near(r+iv,52,66),tp,.065,bt*rnd(.6,1.1)))});
+ if(L.ph){const scale=SC[q];[0,1].forEach(h=>{if(Math.random()<.75){L.mel=near(L.mel+pick([-2,-1,1,2,3,-3]),66,82);let m=L.mel,best=m,bd=99;for(let d=-2;d<=2;d++){const pc=((m+d-r)%12+12)%12;if(scale.includes(pc)&&Math.abs(d)<bd){bd=Math.abs(d);best=m+d}}L.mel=best;mPiano(a,o,best,T+h*sw,h?.065:.08,bt*.7)}})}}
+/* pianoforte lento: due accordi che si alternano in tre quarti, una melodia rada sopra */
+const PN=[[43,[59,62,66]],[38,[57,61,66]],[40,[55,59,62]],[38,[57,62,66]]],PNS=[62,64,66,69,71,74,76,78,81];
+function pianoBeat(a,L,T,bt){const o=L.bus,st=L.st%24,bar=Math.floor(st/3),b=st%3,ch=PN[bar%4];
+ if(b==0)mPiano(a,o,ch[0],T,.13,bt*3);else ch[1].forEach((m,i)=>mPiano(a,o,m,T+i*.012,b==1?.05:.035,bt*2));
+ if((b==0&&Math.random()<.55)||(b==2&&Math.random()<.25)){let i=PNS.indexOf(L.mel);if(i<0)i=4;i=Math.max(0,Math.min(PNS.length-1,i+pick([-2,-1,-1,1,1,2])));L.mel=PNS[i];mPiano(a,o,L.mel,T+.02,.09,bt*3)}}
+function musTick(a,t){const ahead=document.hidden?62:.35;
+ [['lofi',60/76/4,lofiStep],['jazz',60/112,jazzBeat],['piano',60/66,pianoBeat]].forEach(([k,dt,fn])=>{if(!(ambLevel(k)>0))return;const L=layer(k);if(L.nx<t)L.nx=t+.08;
+  while(L.nx<t+ahead){fn(a,L,L.nx,dt);L.nx+=dt;L.st++}})}
 function scPreset(i){S.st.sc=Object.assign({},SCP[i][1]);S.st.scOn=true;save();scApply();R()}
 const scIs=p=>Object.keys(LAY).every(k=>Math.abs((S.st.sc[k]||0)-(p[1][k]||0))<.011);
 function toggleMute(){S.st.mute=!S.st.mute;save();aud();scApply();R();toast(S.st.mute?'Suoni spenti. Premi M per riaccenderli.':'Suoni accesi.')}
@@ -3738,7 +4001,8 @@ function sndPanel(){const s=S.st,chk=(k,l,x)=>`<label class=chk style="margin-to
  <label class=lb>Volume generale</label><input type=range min=0.05 max=1 step=0.05 value="${s.vol}" oninput="S.st.vol=+this.value;aud()" onchange="save();tap()" style="padding:0;accent-color:var(--au)">
  <h2>Atmosfera sonora</h2><label class=chk><input type=checkbox ${s.scOn?'checked':''} onchange="S.st.scOn=this.checked;save();scApply();R()"> Atmosfera sonora sempre attiva</label>
  <div class=chips>${SCP.map((p,i)=>`<button class="sm ${scIs(p)?'on':''}" onclick="scPreset(${i})">${p[0]}</button>`).join('')}</div>
- ${Object.entries(LAY).map(([k,l])=>`<div class=mix><span>${l}</span><input type=range min=0 max=1 step=0.02 value="${s.sc[k]||0}" oninput="S.st.sc.${k}=+this.value;if(!S.st.scOn&&!SCRUN){S.st.scOn=true}scApply()" onchange="save();R()"></div>`).join('')}
+ ${[['Al chiuso',LAYIN],['Fuori',Object.keys(LAY).filter(k=>!LAYIN.includes(k)&&!LAYM.includes(k))],['Musica',LAYM]].map(([h,ks])=>`<div class=mixh>${h}</div>`+ks.map(k=>`<div class=mix><span>${LAY[k]}</span><input type=range min=0 max=1 step=0.02 value="${s.sc[k]||0}" oninput="S.st.sc.${k}=+this.value;if(!S.st.scOn&&!SCRUN){S.st.scOn=true}scApply()" onchange="save();R()"></div>`).join('')).join('')}
+ <p class=m style="margin:8px 0 0">La musica non è registrata: Scriptorium la suona mentre ascolti, sempre diversa, e funziona anche senza internet.</p>
  ${chk('scAuto','Accendi l\'atmosfera solo mentre studi, e spegnila alla fine della sessione')}
  <p class=m style="margin:10px 0 0">Il rumore marrone è un fruscio basso e uniforme che molte persone con ADHD trovano utile per coprire le distrazioni. Le prove scientifiche sono ancora limitate: provalo e tieni quello che funziona per te.</p>
  <h2>Suoni dei tasti</h2><div class=seg>${[['legno','Legno'],['penna','Penna d\'oca'],['ottone','Ottone'],['tasti','Tasti antichi'],['none','Nessuno']].map(([k,l])=>`<button class="${s.pal==k?'on':''}" onclick="S.st.pal='${k}';S.st.snd=${k!='none'};save();R();tap()">${l}</button>`).join('')}</div>
@@ -3764,17 +4028,40 @@ document.addEventListener('visibilitychange',ambSet);
 const LANGS=[['auto','Automatica'],['it','Italiano'],['en','Inglese'],['de','Tedesco'],['la','Latino'],['fr','Francese'],['grc','Greco antico']];
 const VL={it:['it-IT','it'],en:['en-GB','en-US','en'],de:['de-DE','de'],la:['it-IT','it'],fr:['fr-FR','fr'],grc:['el-GR','el']};
 let VOX=[];function loadVox(){try{VOX=speechSynthesis.getVoices()}catch(e){VOX=[]}}
-if(window.speechSynthesis){loadVox();try{speechSynthesis.onvoiceschanged=loadVox}catch(e){}}
+if(window.speechSynthesis){loadVox();try{speechSynthesis.onvoiceschanged=()=>{loadVox();if(view&&view.n=='set')R()}}catch(e){}}
 const isGreek=t=>/[\u0370-\u03FF\u1F00-\u1FFF]/.test(t);
-const vsc=v=>(/premium|enhanced|siri|neural|natural/i.test(v.name)?2:0)+(v.localService?1:0);
-function pickVoice(l){for(const p of(VL[l]||VL.it)){const vs=VOX.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(p.toLowerCase()));if(vs.length)return vs.sort((a,b)=>vsc(b)-vsc(a))[0]}return null}
+/* 3.17 · voci: si sceglie la più naturale disponibile, o quella scelta nelle impostazioni */
+const vsc=v=>{const n=v.name;let s=0;if(/premium|neural|natural|naturale/i.test(n))s+=8;else if(/enhanced|avanzat|migliorat|plus/i.test(n))s+=6;else if(/siri/i.test(n))s+=5;else if(/^google/i.test(n))s+=4;else if(/microsoft.*online/i.test(n))s+=7;
+ if(/espeak|robot|compact|eloquence|grandma|grandpa|rocko|shelley|sandy|reed|flo\b|eddy/i.test(n))s-=6;if(/federica|alice|luca|paola|emma|elsa|isabella|diego|giorgio/i.test(n))s+=1;if(v.localService)s+=.5;return s};
+const vQual=v=>{const k=vsc(v);return k>=7.5?'ottima':k>=5?'buona':k>=3?'discreta':'base'};
+const vOfLang=l=>{const out=[];for(const p of(VL[l]||VL.it)){VOX.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(p.toLowerCase())&&!out.includes(v)).forEach(v=>out.push(v))}return out.sort((a,b)=>vsc(b)-vsc(a))};
+function pickVoice(l){const k=l=='la'?'it':l,want=(S.st.vox||{})[k];if(want){const v=VOX.find(v=>v.voiceURI==want||v.name==want);if(v)return v}const vs=vOfLang(l);return vs[0]||null}
+/* il testo si ripulisce prima di leggerlo: sigle, simboli e numeri romani diventano parole */
+const ORD=['','primo','secondo','terzo','quarto','quinto','sesto','settimo','ottavo','nono','decimo','undicesimo','dodicesimo','tredicesimo','quattordicesimo','quindicesimo','sedicesimo','diciassettesimo','diciottesimo','diciannovesimo','ventesimo','ventunesimo'];
+const romN=r=>{const M={I:1,V:5,X:10,L:50,C:100};let n=0;for(let i=0;i<r.length;i++){const a=M[r[i]],b=M[r[i+1]]||0;n+=a<b?-a:a}return n};
+function ttsClean(t,l){t=String(t).replace(/\[\[|\]\]/g,'').replace(/[*_#`|<>]/g,' ').replace(/\s*[→⇒]\s*/g,', quindi, ').replace(/\s*[←⇐]\s*/g,', da ').replace(/\s*↔\s*/g,' e ').replace(/\s*[•·▪–—]\s*/g,', ').replace(/\s*;\s*/g,'; ').replace(/\s*\/\s*/g,' o ').replace(/\(\s*\)/g,'');
+ if(l!='it'&&l!='la')return t.replace(/\s+/g,' ').trim();
+ if(l=='it'){t=t.replace(/\b([ad])\.\s?C\.(\s*$|\s+(?=[A-ZÀ-Ý]))?/g,(m,x,e)=>(x=='a'?'avanti Cristo':'dopo Cristo')+(e!=null?'. ':''));const AB=[[/\bsecc?\.\s/g,'secolo '],[/\bes\.\s/g,'per esempio '],[/\bcfr\.\s/g,'confronta '],[/\bca\.\s(?=\d)/g,'circa '],[/\bpp\.\s(?=\d)/g,'pagine '],[/\bp\.\s(?=\d)/g,'pagina '],[/\bvv?\.\s(?=\d)/g,'versi '],[/\bcap\.\s/g,'capitolo '],[/\becc\./g,'eccetera'],[/\bvs\.?\s/g,'contro '],[/\bsig\.\s/g,'signor '],[/\bS\.\s(?=[A-Z])/g,'San '],[/\bn\.\s(?=\d)/g,'numero '],[/\bmin\.\s/g,'minuti '],[/\bkm\b/g,'chilometri'],[/&/g,' e '],[/%/g,' per cento'],[/\+/g,' più '],[/=/g,' uguale '],[/°/g,' gradi']];
+  AB.forEach(([a,b])=>t=t.replace(a,b));
+  t=t.replace(/\b([IVXLC]{1,6})(\s+(?:sec(?:olo)?\b|secoli\b))/g,(m,r,rest)=>{const n=romN(r);return n>0&&n<=21?ORD[n]+rest:m});
+  t=t.replace(/(\b[A-ZÀ-Ý][a-zà-ÿ]{2,})\s+([IVX]{1,5})\b(?![.']?\w)(?!\s*\d)/g,(m,name,r)=>{const n=romN(r);return n>0&&n<=21&&/^[IVX]+$/.test(r)?name+' '+ORD[n]:m});
+  t=t.replace(/(\d+)\s*[-–]\s*(\d+)/g,'dal $1 al $2')}
+ return t.replace(/\s+/g,' ').trim()}
+function ttsChunks(t){const out=[];t.split(/(?<=[.!?;:])\s+|\n+/).forEach(p=>{p=p.trim();if(!p)return;while(p.length>220){let k=p.lastIndexOf(',',220);if(k<80)k=p.lastIndexOf(' ',220);if(k<40)k=220;out.push(p.slice(0,k+1));p=p.slice(k+1).trim()}if(p)out.push(p)});return out}
 function mono(t){return t.normalize('NFD').replace(/[\u0313\u0314\u0345\u0342\u0300]/g,m=>m=='\u0342'||m=='\u0300'?'\u0301':'').normalize('NFC')}
 function speak(text,l,cb){if(!window.speechSynthesis){toast('La lettura ad alta voce non è disponibile qui.');return false}
  text=String(text).replace(/\{\{(.+?)\}\}/g,'$1').replace(/\[ … \]/g,' … ').trim();if(!text)return false;
  if(!l||l=='auto')l=isGreek(text)?'grc':'it';if(!VOX.length)loadVox();
  const v=pickVoice(l);if(!v&&VOX.length&&(l=='grc'||l=='de'||l=='fr'||l=='en')){toast('Manca la voce '+({grc:'greca',de:'tedesca',fr:'francese',en:'inglese'})[l]+': aggiungila in Impostazioni di Sistema › Accessibilità › Contenuti letti ad alta voce.');return false}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(l=='grc'?mono(text):text);if(v){u.voice=v;u.lang=v.lang}else u.lang=VL[l][0];
- u.rate=(S.st.rate||.95)*(l=='la'||l=='grc'?.88:1);if(cb){let dn=0;const fin=()=>{if(!dn){dn=1;cb()}};u.onend=fin;u.onerror=fin}speechSynthesis.speak(u);return true}
+ speechSynthesis.cancel();const parts=ttsChunks(ttsClean(l=='grc'?mono(text):text,l));if(!parts.length)return false;let dn=0;const fin=()=>{if(!dn&&cb){dn=1;cb()}};
+ parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang}else u.lang=VL[l][0];u.rate=(S.st.rate||.95)*(l=='la'||l=='grc'?.88:1);u.pitch=1;
+  if(i==parts.length-1){u.onend=fin;u.onerror=fin}else u.onerror=e=>{if(e&&e.error!='interrupted'&&e.error!='canceled')fin()};speechSynthesis.speak(u)});return true}
+const ISMAC=/Mac/.test(navigator.platform||navigator.userAgent),ISIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(ISMAC&&navigator.maxTouchPoints>1),ISAND=/Android/.test(navigator.userAgent);
+function voxSet(l,id){S.st.vox=S.st.vox||{};if(id)S.st.vox[l]=id;else delete S.st.vox[l];save();R();const v=pickVoice(l);if(v)speak({it:'Nel mezzo del cammin di nostra vita mi ritrovai per una selva oscura.',en:'To be, or not to be, that is the question.',de:'Die Leiden des jungen Werthers.',fr:'Longtemps, je me suis couché de bonne heure.',grc:'Μῆνιν ἄειδε, θεά'}[l]||'Prova',l)}
+function voxH(){if(!window.speechSynthesis)return'<p class=m>La lettura ad alta voce non è disponibile su questo dispositivo.</p>';if(!VOX.length)loadVox();const vs=vOfLang('it'),cur=pickVoice('it'),best=vs[0],bq=best?vsc(best):-9;
+ const how=ISIOS?'Sull\'iPhone: <b>Impostazioni › Accessibilità › Contenuti letti ad alta voce › Voci › Italiano</b>, scarica <b>Federica (Premium)</b> o <b>Alice (Avanzata)</b>. Poi chiudi e riapri Scriptorium.':ISMAC?'Sul Mac: <b>Impostazioni di Sistema › Accessibilità › Contenuti letti ad alta voce</b>, accanto a «Voce di sistema» apri <b>Gestisci voci…</b>, cerca <b>Italiano</b> e scarica <b>Federica (Premium)</b> o <b>Alice (Avanzata)</b>. Poi chiudi e riapri Scriptorium.':ISAND?'Su Android: <b>Impostazioni › Accessibilità › Sintesi vocale</b>, motore <b>Google</b>, installa i dati vocali in italiano in alta qualità.':'Su Windows: <b>Impostazioni › Ora e lingua › Voce › Aggiungi voci</b>, scegli Italiano. In Microsoft Edge trovi anche le voci «Online (Natural)», molto naturali.';
+ return`<label class=lb>Voce italiana (anche per il latino)</label>${vs.length?`<select onchange="voxSet('it',this.value)"><option value="">Automatica: la migliore disponibile${best?' ('+esc(best.name)+')':''}</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${(S.st.vox||{}).it==v.voiceURI?'selected':''}>${esc(v.name)} · ${vQual(v)}${v.localService?'':' · richiede internet'}</option>`).join('')}</select>`:'<p class=m>Nessuna voce italiana trovata su questo dispositivo.</p>'}
+ ${bq<7.5?`<div class=vtip><b>Vuoi una voce molto più naturale, gratis e senza internet?</b> Le voci «Premium» e «Avanzate» sono quasi umane, ma il sistema non le installa da solo. ${how}</div>`:`<p class=m style="margin:8px 0 0">In uso: <b>${esc(cur?cur.name:'')}</b>.</p>`}`}
 function hush(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 const sideLang=(d,side)=>(side=='f'?d.lf:d.lb)||'auto';
 function sayQ(){const it=run&&run.cur;if(!it)return;const cz=isCz(it.c);speak(cz?it.c.f.replace(CZ,' … '):Q_(it),sideLang(it.d,cz||!rev?'f':'b'))}
@@ -3787,7 +4074,7 @@ function trySay(){const sample={it:'Nel mezzo del cammin di nostra vita',en:'To 
 /* ---------- render ---------- */
 function conf(){for(let i=0;i<34;i++){const s=document.createElement('span');s.className='cf';s.textContent=['✦','❦','✧'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
 function R(){applyTheme();document.body.classList.toggle('study',view.n=='run');document.body.classList.toggle('deep',!!S.st.deep&&view.n=='run');const n=view.n;const h=n=='oggi'?oggiV():n=='esami'?esamiV():n=='deck'?deckV():n=='lib'?libV():n=='idx'?idxV():n=='bridge'?bridgeV():n=='stats'?statsV():n=='set'?setV():n=='last'?lastV():n=='pal'?palV():runV();
- const vk=n+'|'+(view.id||'')+'|'+(view.n=='run'?'':view.mode||''),A=$('#app');A.innerHTML=h+modalH();if(vk!==R.vk){R.vk=vk;A.classList.remove('vin');void A.offsetWidth;A.classList.add('vin')}pgPlace();focus34();palPlace();
+ const vk=n+'|'+(view.id||'')+'|'+(view.n=='run'?'':view.mode||''),A=$('#app');A.innerHTML=h+modalH();if(TOUR)setTimeout(tPos,0);if(vk!==R.vk){R.vk=vk;A.classList.remove('vin');void A.offsetWidth;A.classList.add('vin')}pgPlace();focus34();palPlace();
  if(view.n=='run'&&run&&!run.end){if(run.m=='wr'&&!run.res){const w=$('#wa');if(w){w.focus();const v=w.value;w.value='';w.value=v}}}
  if(view.n=='run'&&run&&run.end&&!run.cf){run.cf=1;if(run.mode!='mt'||run.rec)conf()}}
 document.addEventListener('keydown',e=>{const tg=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);if(run)run.lastAct=now();if(!tg&&!e.metaKey&&!e.ctrlKey&&e.key.toLowerCase()=='m'){toggleMute();return}if(tg){if(S.st.sndT&&(e.key.length==1||e.key=='Backspace'||e.key=='Enter')&&!e.repeat)wood(.45)}else if(view.n=='run'&&run&&!run.end&&!e.repeat&&e.key.toLowerCase()=='l'&&!$('#pv')){sayCur();return}else if(view.n=='run'&&!e.repeat&&[' ','Enter','1','2','3','4','a','b','c','d','r'].includes(e.key.toLowerCase()))wood(.8);if(e.key=='Escape'){if($('#pv'))return closePdf();if(view.modal)return closeModal()}
@@ -3807,5 +4094,5 @@ const isStandalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone
 async function doInstall(){if(!INSTP)return;INSTP.prompt();try{await INSTP.userChoice}catch(e){}INSTP=null;R()}
 function installH(){if(window.scrip||isStandalone()||!/^https?:$/.test(location.protocol))return'';const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
  return`<h2>Installa sul dispositivo</h2><div class="box fr">${INSTP?`<p class=m style="margin-top:0">Scriptorium si può installare come un'app: icona tutta sua, niente barra del browser, funziona anche offline.</p><button class=p onclick="doInstall()">Installa Scriptorium</button>`:ios?`<p style="margin:0">Su iPhone e iPad: tocca <b>Condividi</b> in Safari, poi <b>Aggiungi alla schermata Home</b>.</p>`:`<p style="margin:0">Apri il menu del browser e scegli <b>Installa app</b> (Chrome, Edge) o <b>Aggiungi alla schermata Home</b> (Android).</p>`}<p class=m style="margin:10px 0 0">I tuoi dati restano su questo dispositivo. Per spostarli su un altro usa il backup qui sotto.</p></div>`}
-load();R();ambSet();setTimeout(autoBk,3000);setTimeout(oblivion,90000);
+load();R();if(!S.st.onb){if(S.decks.length||S.exams.length){S.st.onb=1;save()}else setTimeout(()=>{if(!S.st.onb&&!S.decks.length&&!S.exams.length&&!TOUR)tourStart(false)},700)}ambSet();setTimeout(autoBk,3000);setTimeout(oblivion,90000);
 </script></body></html>
